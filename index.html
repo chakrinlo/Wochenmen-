@@ -8,137 +8,54 @@
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#FAF8F4;
-    --card:#FFFFFF;
-    --ink:#2B2B28;
-    --ink-soft:#6E6D66;
-    --muted:#A6A49B;
-    --border:#EEEBE2;
-    --protein:#4C6FE7;
-    --carbs:#E8A33D;
-    --fat:#E0678B;
-    --fiber:#4C9F70;
-    --radius:20px;
-    --shadow:0 2px 10px rgba(43,43,40,0.06), 0 1px 2px rgba(43,43,40,0.04);
+    --bg:#FAF8F4; --card:#FFFFFF; --ink:#2B2B28; --ink-soft:#6E6D66; --muted:#A6A49B;
+    --border:#EEEBE2; --protein:#4C6FE7; --carbs:#E8A33D; --fat:#E0678B; --fiber:#4C9F70;
+    --radius:20px; --shadow:0 2px 10px rgba(43,43,40,0.06), 0 1px 2px rgba(43,43,40,0.04);
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    background:var(--bg);
-    color:var(--ink);
-    font-family:'Inter',sans-serif;
-    line-height:1.5;
-    -webkit-font-smoothing:antialiased;
-  }
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:'Inter',sans-serif; line-height:1.5; -webkit-font-smoothing:antialiased;}
   .display{font-family:'Quicksand',sans-serif; font-weight:700;}
-
-  header{
-    padding:36px 20px 20px;
-    max-width:720px;
-    margin:0 auto;
-  }
-  header .eyebrow{
-    font-size:12px; font-weight:600; letter-spacing:0.08em;
-    color:var(--muted); text-transform:uppercase; margin-bottom:6px;
-  }
-  header h1{
-    font-family:'Quicksand',sans-serif; font-weight:700;
-    font-size:clamp(28px,6vw,38px); margin:0 0 8px;
-  }
-  header p{ color:var(--ink-soft); font-size:14.5px; margin:0; max-width:480px; }
-
-  nav.main-nav{
-    position:sticky; top:0; z-index:30;
-    background:rgba(250,248,244,0.92);
-    backdrop-filter:blur(8px);
-    padding:10px 20px;
-    display:flex; gap:8px;
-    max-width:720px; margin:0 auto;
-    border-bottom:1px solid var(--border);
-  }
-  nav.main-nav button{
-    flex:1;
-    font-family:'Quicksand',sans-serif; font-weight:600; font-size:14px;
-    padding:10px 12px; border-radius:999px; border:none;
-    background:transparent; color:var(--ink-soft); cursor:pointer;
-    transition:background .15s, color .15s;
-  }
-  nav.main-nav button.active{ background:var(--ink); color:#fff; }
-  nav.main-nav button:hover:not(.active){ background:var(--border); }
-
+  header{padding:36px 20px 20px; max-width:720px; margin:0 auto;}
+  header .eyebrow{font-size:12px; font-weight:600; letter-spacing:0.08em; color:var(--muted); text-transform:uppercase; margin-bottom:6px;}
+  header h1{font-family:'Quicksand',sans-serif; font-weight:700; font-size:clamp(28px,6vw,38px); margin:0 0 8px;}
+  header p{color:var(--ink-soft); font-size:14.5px; margin:0; max-width:480px;}
+  nav.main-nav{position:sticky; top:0; z-index:30; background:rgba(250,248,244,0.92); backdrop-filter:blur(8px); padding:10px 20px; display:flex; gap:8px; max-width:720px; margin:0 auto; border-bottom:1px solid var(--border);}
+  nav.main-nav button{flex:1; font-family:'Quicksand',sans-serif; font-weight:600; font-size:14px; padding:10px 12px; border-radius:999px; border:none; background:transparent; color:var(--ink-soft); cursor:pointer; transition:background .15s, color .15s;}
+  nav.main-nav button.active{background:var(--ink); color:#fff;}
+  nav.main-nav button:hover:not(.active){background:var(--border);}
   main{max-width:720px; margin:0 auto; padding:24px 20px 100px;}
   section.view{display:none;}
   section.view.active{display:block;}
-
-  /* recipe dropdown */
-  .select-wrap{ margin-bottom:18px; position:relative; }
-  .select-wrap::after{
-    content:'▾'; position:absolute; right:18px; top:50%; transform:translateY(-50%);
-    pointer-events:none; color:var(--ink-soft); font-size:14px;
-  }
-  select.recipe-select{
-    width:100%; appearance:none; -webkit-appearance:none;
-    font-family:'Quicksand',sans-serif; font-weight:700; font-size:16px;
-    padding:16px 44px 16px 18px; border-radius:16px; border:1.5px solid var(--border);
-    background:#fff; color:var(--ink); cursor:pointer;
-    box-shadow:var(--shadow);
-  }
-  select.recipe-select:focus{ outline:2px solid var(--ink); outline-offset:2px; }
-
-  .food-icon{ width:100px; height:100px; }
-
-  /* overview card */
-  .card{
-    background:var(--card); border-radius:var(--radius);
-    box-shadow:var(--shadow); padding:20px; margin-bottom:16px;
-  }
+  .select-wrap{margin-bottom:18px; position:relative; display:flex; gap:10px;}
+  .select-wrap::after{content:'▾'; position:absolute; right:52px; top:50%; transform:translateY(-50%); pointer-events:none; color:var(--ink-soft); font-size:14px;}
+  select.recipe-select{flex:1; appearance:none; -webkit-appearance:none; font-family:'Quicksand',sans-serif; font-weight:700; font-size:16px; padding:16px 44px 16px 18px; border-radius:16px; border:1.5px solid var(--border); background:#fff; color:var(--ink); cursor:pointer; box-shadow:var(--shadow);}
+  select.recipe-select:focus{outline:2px solid var(--ink); outline-offset:2px;}
+  .add-btn{flex-shrink:0; width:52px; border-radius:16px; border:none; background:var(--ink); color:#fff; font-size:22px; cursor:pointer; box-shadow:var(--shadow);}
+  .add-btn:hover{opacity:0.85;}
+  .food-icon{width:100px; height:100px;}
+  .card{background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:20px; margin-bottom:16px;}
   table{width:100%; border-collapse:collapse; font-size:13.5px;}
-  thead th{
-    text-align:left; font-weight:600; color:var(--ink-soft);
-    padding:8px 10px; font-size:12px; text-transform:uppercase; letter-spacing:0.04em;
-    border-bottom:2px solid var(--border);
-  }
-  tbody td{ padding:10px; border-bottom:1px solid var(--border); }
+  thead th{text-align:left; font-weight:600; color:var(--ink-soft); padding:8px 10px; font-size:12px; text-transform:uppercase; letter-spacing:0.04em; border-bottom:2px solid var(--border);}
+  tbody td{padding:10px; border-bottom:1px solid var(--border);}
   tbody td:first-child{font-weight:600;}
   tbody tr:last-child td{border-bottom:none;}
   .overview-scroll{overflow-x:auto;}
-
-  .note-card{
-    background:#FDF3E3; border-radius:var(--radius); padding:16px 18px;
-    font-size:13.5px; color:var(--ink-soft); border:1px solid #F5E3C4;
-  }
+  .note-card{background:#FDF3E3; border-radius:var(--radius); padding:16px 18px; font-size:13.5px; color:var(--ink-soft); border:1px solid #F5E3C4; margin-bottom:16px;}
   .note-card strong{color:var(--ink);}
-
-  /* recipe card */
-  .recipe-card{
-    display:none;
-    background:var(--card); border-radius:var(--radius);
-    box-shadow:var(--shadow); overflow:hidden;
-  }
+  .backup-row{display:flex; gap:10px; flex-wrap:wrap;}
+  .backup-row button{font-family:'Quicksand',sans-serif; font-weight:600; font-size:13px; background:var(--ink); color:#fff; border:none; padding:10px 16px; border-radius:999px; cursor:pointer;}
+  .backup-row button.ghost{background:#fff; color:var(--ink); border:1.5px solid var(--border);}
+  .recipe-card{display:none; background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden;}
   .recipe-card.active{display:block;}
-  .banner{
-    height:130px; display:flex; align-items:center; justify-content:center;
-    font-size:60px; position:relative;
-  }
-  .banner .tag-chip{
-    position:absolute; top:14px; right:14px;
-    background:rgba(255,255,255,0.85); backdrop-filter:blur(4px);
-    font-family:'Quicksand',sans-serif; font-weight:700; font-size:11px;
-    padding:5px 12px; border-radius:999px; color:var(--ink);
-  }
+  .banner{height:130px; display:flex; align-items:center; justify-content:center; font-size:60px; position:relative;}
+  .banner .tag-chip{position:absolute; top:14px; right:14px; background:rgba(255,255,255,0.85); backdrop-filter:blur(4px); font-family:'Quicksand',sans-serif; font-weight:700; font-size:11px; padding:5px 12px; border-radius:999px; color:var(--ink);}
+  .banner .del-chip{position:absolute; top:14px; left:14px; background:rgba(255,255,255,0.85); backdrop-filter:blur(4px); font-size:15px; padding:6px 9px; border-radius:999px; cursor:pointer; border:none;}
   .recipe-inner{padding:22px;}
-  .recipe-inner h2{
-    font-family:'Quicksand',sans-serif; font-weight:700; font-size:24px; margin:0 0 4px;
-  }
+  .recipe-inner h2{font-family:'Quicksand',sans-serif; font-weight:700; font-size:24px; margin:0 0 4px;}
   .recipe-inner .desc{color:var(--ink-soft); font-size:14px; margin-bottom:18px;}
-
   .macros{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px;}
-  .macro-pill{
-    display:flex; flex-direction:column; align-items:center; gap:2px;
-    padding:8px 14px; border-radius:14px; background:var(--bg);
-    min-width:64px;
-  }
+  .macro-pill{display:flex; flex-direction:column; align-items:center; gap:2px; padding:8px 14px; border-radius:14px; background:var(--bg); min-width:64px;}
   .macro-pill .val{font-family:'Quicksand',sans-serif; font-weight:700; font-size:15px;}
   .macro-pill .lbl{font-size:10px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:0.03em;}
   .macro-pill.kcal .val{color:var(--ink);}
@@ -146,88 +63,67 @@
   .macro-pill.carbs .val{color:var(--carbs);}
   .macro-pill.fat .val{color:var(--fat);}
   .macro-pill.fiber .val{color:var(--fiber);}
-
-  .servings-row{
-    display:flex; align-items:center; gap:12px; margin-bottom:22px;
-    font-size:13.5px; color:var(--ink-soft);
-  }
+  .servings-row{display:flex; align-items:center; gap:12px; margin-bottom:22px; font-size:13.5px; color:var(--ink-soft);}
   .stepper{display:flex; align-items:center; gap:0; background:var(--bg); border-radius:999px; padding:4px;}
-  .stepper button{
-    width:30px; height:30px; border-radius:50%; border:none; background:#fff;
-    box-shadow:0 1px 3px rgba(0,0,0,0.08); font-size:16px; cursor:pointer;
-    font-family:'Quicksand',sans-serif; font-weight:700;
-  }
-  .stepper .count{ width:34px; text-align:center; font-weight:700; color:var(--ink); }
-
-  h3.section-label{
-    font-family:'Quicksand',sans-serif; font-weight:700; font-size:15px;
-    margin:0 0 12px;
-  }
-
+  .stepper button{width:30px; height:30px; border-radius:50%; border:none; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,0.08); font-size:16px; cursor:pointer; font-family:'Quicksand',sans-serif; font-weight:700;}
+  .stepper .count{width:34px; text-align:center; font-weight:700; color:var(--ink);}
+  h3.section-label{font-family:'Quicksand',sans-serif; font-weight:700; font-size:15px; margin:0 0 12px;}
   ul.ingredients{list-style:none; margin:0 0 26px; padding:0;}
-  ul.ingredients li{
-    display:flex; align-items:center; gap:12px;
-    padding:9px 4px; border-bottom:1px solid var(--border); font-size:14px;
-  }
+  ul.ingredients li{display:flex; align-items:center; gap:12px; padding:9px 4px; border-bottom:1px solid var(--border); font-size:14px;}
   ul.ingredients li:last-child{border-bottom:none;}
-  ul.ingredients li input[type=checkbox]{
-    width:20px; height:20px; border-radius:6px; accent-color:var(--fiber); flex-shrink:0;
-  }
+  ul.ingredients li input[type=checkbox]{width:20px; height:20px; border-radius:6px; accent-color:var(--fiber); flex-shrink:0;}
   ul.ingredients li .amt{font-weight:700; min-width:66px; color:var(--ink);}
   ul.ingredients li.checked{opacity:0.4; text-decoration:line-through;}
-
   ol.steps{list-style:none; margin:0; padding:0;}
-  ol.steps li{
-    display:flex; gap:14px; padding:14px 4px; border-bottom:1px solid var(--border);
-  }
+  ol.steps li{display:flex; gap:14px; padding:14px 4px; border-bottom:1px solid var(--border);}
   ol.steps li:last-child{border-bottom:none;}
-  ol.steps li .num{
-    flex-shrink:0; width:30px; height:30px; border-radius:50%;
-    display:flex; align-items:center; justify-content:center;
-    font-family:'Quicksand',sans-serif; font-weight:700; font-size:13px; color:#fff;
-  }
+  ol.steps li .num{flex-shrink:0; width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Quicksand',sans-serif; font-weight:700; font-size:13px; color:#fff;}
   ol.steps li .body{flex:1;}
   ol.steps li .step-title{font-weight:700; margin-bottom:2px; font-size:14.5px;}
-  ol.steps li .heat{
-    display:inline-block; font-size:10px; font-weight:700; letter-spacing:0.03em;
-    background:#FDEDEA; color:#C1502E; padding:3px 9px; border-radius:999px; margin-left:8px;
-  }
+  ol.steps li .heat{display:inline-block; font-size:10px; font-weight:700; letter-spacing:0.03em; background:#FDEDEA; color:#C1502E; padding:3px 9px; border-radius:999px; margin-left:8px;}
   ol.steps li .step-text{color:var(--ink-soft); font-size:13.5px;}
   ol.steps li .step-text strong{color:var(--ink);}
-  ol.steps li .timer-btn{
-    margin-top:8px; font-family:'Quicksand',sans-serif; font-weight:600; font-size:12px;
-    background:var(--bg); border:none; padding:6px 14px; border-radius:999px; cursor:pointer;
-  }
+  ol.steps li .timer-btn{margin-top:8px; font-family:'Quicksand',sans-serif; font-weight:600; font-size:12px; background:var(--bg); border:none; padding:6px 14px; border-radius:999px; cursor:pointer;}
   ol.steps li .timer-btn:hover{background:var(--border);}
   ol.steps li .timer-display{font-weight:700; margin-left:8px; font-size:13px; color:#C1502E;}
-
-  .notes-box{
-    margin:20px 22px 22px; padding:14px 16px; background:var(--bg);
-    border-radius:14px; font-size:13px; color:var(--ink-soft);
-  }
-
-  /* shopping list */
+  .notes-box{margin:20px 22px 22px; padding:14px 16px; background:var(--bg); border-radius:14px; font-size:13px; color:var(--ink-soft);}
   .shop-cat{margin-bottom:8px;}
   .shop-cat h3{font-family:'Quicksand',sans-serif; font-weight:700; font-size:14.5px; margin:0 0 10px;}
   ul.shop-list{list-style:none; margin:0 0 22px; padding:0;}
-  ul.shop-list li{
-    display:flex; align-items:center; gap:12px; padding:9px 4px; border-bottom:1px solid var(--border);
-  }
+  ul.shop-list li{display:flex; align-items:center; gap:12px; padding:9px 4px; border-bottom:1px solid var(--border);}
   ul.shop-list li:last-child{border-bottom:none;}
   ul.shop-list li input[type=checkbox]{width:20px; height:20px; border-radius:6px; accent-color:var(--fiber); flex-shrink:0;}
   ul.shop-list li .amt{font-weight:700; min-width:76px; color:var(--fat);}
   ul.shop-list li.checked{opacity:0.35; text-decoration:line-through;}
-
   .reset-row{margin-top:6px;}
-  .reset-row button{
-    font-family:'Quicksand',sans-serif; font-weight:600; font-size:13px;
-    background:var(--ink); color:#fff; border:none; padding:10px 18px;
-    border-radius:999px; cursor:pointer;
-  }
-
+  .reset-row button{font-family:'Quicksand',sans-serif; font-weight:600; font-size:13px; background:var(--ink); color:#fff; border:none; padding:10px 18px; border-radius:999px; cursor:pointer;}
   footer{text-align:center; padding:24px; color:var(--muted); font-size:12px;}
 
-  @media (max-width:600px){ .macro-pill{min-width:56px; padding:7px 10px;} }
+  /* modal */
+  .modal-overlay{display:none; position:fixed; inset:0; background:rgba(43,43,40,0.5); z-index:100; align-items:flex-start; justify-content:center; overflow-y:auto; padding:30px 16px;}
+  .modal-overlay.active{display:flex;}
+  .modal{background:#fff; border-radius:var(--radius); max-width:520px; width:100%; padding:24px; margin-bottom:60px;}
+  .modal h2{font-family:'Quicksand',sans-serif; font-weight:700; font-size:20px; margin:0 0 16px;}
+  .form-row{margin-bottom:14px;}
+  .form-row label{display:block; font-size:12px; font-weight:600; color:var(--ink-soft); margin-bottom:5px; text-transform:uppercase; letter-spacing:0.03em;}
+  .form-row input, .form-row textarea, .form-row select{
+    width:100%; padding:10px 12px; border-radius:10px; border:1.5px solid var(--border);
+    font-family:'Inter',sans-serif; font-size:14px; background:var(--bg);
+  }
+  .form-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .form-grid3{display:grid; grid-template-columns:1fr 1fr 0.7fr; gap:8px;}
+  .dyn-row{display:flex; gap:8px; margin-bottom:8px; align-items:center;}
+  .dyn-row button.rm{flex-shrink:0; width:32px; height:32px; border-radius:8px; border:none; background:#FBEAE4; color:#C1502E; cursor:pointer; font-weight:700;}
+  .add-row-btn{font-family:'Quicksand',sans-serif; font-weight:600; font-size:12.5px; background:var(--bg); border:1.5px dashed var(--border); padding:8px 14px; border-radius:10px; cursor:pointer; width:100%; margin-top:4px;}
+  .modal-actions{display:flex; gap:10px; margin-top:20px;}
+  .modal-actions button{flex:1; font-family:'Quicksand',sans-serif; font-weight:700; font-size:14px; padding:12px; border-radius:12px; border:none; cursor:pointer;}
+  .btn-save{background:var(--ink); color:#fff;}
+  .btn-cancel{background:var(--bg); color:var(--ink);}
+  .emoji-picker{display:flex; gap:6px; flex-wrap:wrap;}
+  .emoji-picker button{font-size:22px; padding:6px 10px; border-radius:10px; border:1.5px solid var(--border); background:#fff; cursor:pointer;}
+  .emoji-picker button.sel{border-color:var(--ink); background:var(--bg);}
+
+  @media (max-width:600px){ .macro-pill{min-width:56px; padding:7px 10px;} .form-grid{grid-template-columns:1fr;} }
 </style>
 </head>
 <body>
@@ -235,7 +131,7 @@
 <header>
   <div class="eyebrow">Süsswinkelgasse 1 — Meal Prep Edition</div>
   <h1 class="display">WG Küche 🍽️</h1>
-  <p>5 Rezepte, abgestimmt auf Abnehmen + Muskelaufbau. Abends kochen, mittags aus der Box.</p>
+  <p>Eigene Rezepte, individuell pro Gerät. Einkaufsliste & Nährwerte aktualisieren sich automatisch.</p>
 </header>
 
 <nav class="main-nav">
@@ -249,20 +145,27 @@
   <section class="view active" id="view-overview">
     <div class="card overview-scroll">
       <table>
-        <thead>
-          <tr><th>Rezept</th><th>Kcal</th><th>Protein</th><th>Kohlenh.</th><th>Zucker</th><th>Fett</th><th>Faser</th><th>Natrium</th></tr>
-        </thead>
+        <thead><tr><th>Rezept</th><th>Kcal</th><th>Protein</th><th>Kohlenh.</th><th>Zucker</th><th>Fett</th><th>Faser</th><th>Natrium</th></tr></thead>
         <tbody id="overview-body"></tbody>
       </table>
     </div>
     <div class="note-card">
-      <strong>Hinweis:</strong> Werte sind Schätzungen pro Portion. Am Linsen-Tag (nur 22g Protein) lohnt sich ein zusätzlicher Protein-Shake. Sojasauce in der Hähnchen-Reis-Pfanne treibt das Natrium hoch.
+      <strong>Hinweis:</strong> Eure eigenen Rezepte werden lokal in diesem Browser gespeichert (kein Server, keine Cloud). Damit ihr nichts verliert, könnt ihr jederzeit ein Backup exportieren.
+    </div>
+    <div class="card">
+      <h3 class="section-label">Backup</h3>
+      <div class="backup-row">
+        <button id="btn-export">⬇ Backup exportieren</button>
+        <button class="ghost" id="btn-import">⬆ Backup importieren</button>
+        <input type="file" id="file-import" accept="application/json" style="display:none">
+      </div>
     </div>
   </section>
 
   <section class="view" id="view-recipes">
     <div class="select-wrap">
       <select id="recipe-select" class="recipe-select"></select>
+      <button class="add-btn" id="btn-add-recipe" title="Neues Rezept">+</button>
     </div>
     <div id="recipe-cards"></div>
   </section>
@@ -273,12 +176,69 @@
 
 <footer>Für Denis &amp; Robin · Süsswinkelgasse 1, Chur</footer>
 
-<script>
-const recipes = [
-  {
-    id:'pasta', title:'Hackfleisch-Pasta', tag:'Meal Prep', baseServings:4,
-    emoji:'🍝', color:'#E85D4C', light:'#FDEDEA',    svg:`<svg class="food-icon" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#FFF6F0" stroke="#E8DCC8" stroke-width="2"/><ellipse cx="50" cy="58" rx="34" ry="20" fill="#F4E3C1"/><path d="M22 52 Q30 40 40 50 T58 48 T76 54" stroke="#E8B84B" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M26 60 Q36 50 46 58 T64 56 T80 62" stroke="#F0C766" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="40" cy="46" r="7" fill="#C1502E"/><circle cx="58" cy="60" r="6" fill="#C1502E"/><circle cx="66" cy="44" r="5" fill="#C1502E"/><circle cx="34" cy="62" r="4" fill="#5B8C4A"/><circle cx="60" cy="50" r="3" fill="#5B8C4A"/></svg>`,
+<!-- Add/Edit recipe modal -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <h2>Neues Rezept</h2>
+    <form id="recipe-form">
+      <div class="form-row"><label>Titel</label><input type="text" id="f-title" required></div>
+      <div class="form-row"><label>Kurzbeschreibung</label><input type="text" id="f-desc"></div>
+      <div class="form-grid">
+        <div class="form-row"><label>Tag / Kategorie</label><input type="text" id="f-tag" placeholder="z.B. Meal Prep" value="Meal Prep"></div>
+        <div class="form-row"><label>Basis-Portionen</label><input type="number" id="f-servings" value="4" min="1"></div>
+      </div>
+      <div class="form-row"><label>Icon</label>
+        <div class="emoji-picker" id="emoji-picker"></div>
+      </div>
+      <div class="form-row"><label>Nährwerte pro Portion</label>
+        <div class="form-grid3">
+          <input type="number" id="f-kcal" placeholder="Kcal">
+          <input type="number" id="f-protein" placeholder="Protein g">
+          <input type="number" id="f-carbs" placeholder="Carbs g">
+        </div>
+        <div class="form-grid3" style="margin-top:8px;">
+          <input type="number" id="f-sugar" placeholder="Zucker g">
+          <input type="number" id="f-fat" placeholder="Fett g">
+          <input type="number" id="f-fiber" placeholder="Faser g">
+        </div>
+        <input type="number" id="f-sodium" placeholder="Natrium mg" style="margin-top:8px;">
+      </div>
 
+      <div class="form-row">
+        <label>Zutaten</label>
+        <div id="ing-rows"></div>
+        <button type="button" class="add-row-btn" id="add-ing-row">+ Zutat hinzufügen</button>
+      </div>
+
+      <div class="form-row">
+        <label>Zubereitungsschritte</label>
+        <div id="step-rows"></div>
+        <button type="button" class="add-row-btn" id="add-step-row">+ Schritt hinzufügen</button>
+      </div>
+
+      <div class="form-row"><label>Notizen (optional)</label><textarea id="f-notes" rows="2"></textarea></div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" id="btn-cancel-modal">Abbrechen</button>
+        <button type="submit" class="btn-save">Rezept speichern</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+const EMOJI_OPTIONS = ['🍲','🥗','🍜','🥘','🍱','🥙','🍳','🥩','🐟','🥦'];
+const COLOR_PALETTE = [
+  {color:'#E85D4C', light:'#FDEDEA'}, {color:'#4C9F70', light:'#EAF6EE'},
+  {color:'#E8A33D', light:'#FDF3E3'}, {color:'#4C6FE7', light:'#EBEFFD'},
+  {color:'#C1502E', light:'#FBEAE4'}, {color:'#8A5FBF', light:'#F1EAF8'}
+];
+
+const defaultRecipes = [
+  {
+    id:'pasta', title:'Hackfleisch-Pasta', tag:'Meal Prep', baseServings:4, custom:false,
+    emoji:'🍝', color:'#E85D4C', light:'#FDEDEA',
+    svg:`<svg class="food-icon" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#FFF6F0" stroke="#E8DCC8" stroke-width="2"/><ellipse cx="50" cy="58" rx="34" ry="20" fill="#F4E3C1"/><path d="M22 52 Q30 40 40 50 T58 48 T76 54" stroke="#E8B84B" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M26 60 Q36 50 46 58 T64 56 T80 62" stroke="#F0C766" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="40" cy="46" r="7" fill="#C1502E"/><circle cx="58" cy="60" r="6" fill="#C1502E"/><circle cx="66" cy="44" r="5" fill="#C1502E"/><circle cx="34" cy="62" r="4" fill="#5B8C4A"/><circle cx="60" cy="50" r="3" fill="#5B8C4A"/></svg>`,
     kcal:540, protein:38, carbs:55, sugar:9, fat:15, fiber:6, sodium:750,
     desc:'Klassiker für Anfänger — wenig Zutaten, viel Protein, günstig.',
     ingredients:[
@@ -304,9 +264,9 @@ const recipes = [
     notes:'2 Portionen direkt für Mittag in Tupperware abfüllen und kühlen. Hält 2-3 Tage im Kühlschrank, gut zum Aufwärmen.'
   },
   {
-    id:'chicken', title:'Hähnchen-Reis-Pfanne', tag:'Meal Prep', baseServings:4,
-    emoji:'🍗', color:'#4C9F70', light:'#EAF6EE',    svg:`<svg class="food-icon" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#F2FBF5" stroke="#D9EDDD" stroke-width="2"/><ellipse cx="50" cy="60" rx="35" ry="18" fill="#FBF6E8"/><ellipse cx="38" cy="42" rx="13" ry="9" fill="#D89A5A" transform="rotate(-15 38 42)"/><ellipse cx="60" cy="40" rx="11" ry="8" fill="#C98A4A" transform="rotate(10 60 40)"/><circle cx="30" cy="58" r="5" fill="#5B8C4A"/><circle cx="70" cy="56" r="5" fill="#5B8C4A"/><circle cx="46" cy="64" r="4" fill="#E8A33D"/><circle cx="58" cy="66" r="4" fill="#E8A33D"/><circle cx="40" cy="58" r="3" fill="#FFFDF7"/><circle cx="52" cy="60" r="3" fill="#FFFDF7"/><circle cx="64" cy="62" r="3" fill="#FFFDF7"/></svg>`,
-
+    id:'chicken', title:'Hähnchen-Reis-Pfanne', tag:'Meal Prep', baseServings:4, custom:false,
+    emoji:'🍗', color:'#4C9F70', light:'#EAF6EE',
+    svg:`<svg class="food-icon" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#F2FBF5" stroke="#D9EDDD" stroke-width="2"/><ellipse cx="50" cy="60" rx="35" ry="18" fill="#FBF6E8"/><ellipse cx="38" cy="42" rx="13" ry="9" fill="#D89A5A" transform="rotate(-15 38 42)"/><ellipse cx="60" cy="40" rx="11" ry="8" fill="#C98A4A" transform="rotate(10 60 40)"/><circle cx="30" cy="58" r="5" fill="#5B8C4A"/><circle cx="70" cy="56" r="5" fill="#5B8C4A"/><circle cx="46" cy="64" r="4" fill="#E8A33D"/><circle cx="58" cy="66" r="4" fill="#E8A33D"/><circle cx="40" cy="58" r="3" fill="#FFFDF7"/><circle cx="52" cy="60" r="3" fill="#FFFDF7"/><circle cx="64" cy="62" r="3" fill="#FFFDF7"/></svg>`,
     kcal:460, protein:40, carbs:48, sugar:6, fat:10, fiber:5, sodium:900,
     desc:'Alles in einer Pfanne, viel Protein und Gemüse.',
     ingredients:[
@@ -332,9 +292,9 @@ const recipes = [
     notes:'2 Portionen sofort für Tupperware abfüllen. Hält 2-3 Tage im Kühlschrank, reheatet sehr gut. Sojasauce ist salzhaltig — bei Bedarf natriumreduzierte Variante nutzen.'
   },
   {
-    id:'lentil', title:'Linsen-Curry mit Reis', tag:'Meal Prep', baseServings:4,
-    emoji:'🍛', color:'#E8A33D', light:'#FDF3E3',    svg:`<svg class="food-icon" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#FFF9EC" stroke="#F2E2BE" stroke-width="2"/><ellipse cx="50" cy="60" rx="35" ry="18" fill="#FDF6E3"/><path d="M20 55 A32 16 0 0 1 55 46 A30 15 0 0 1 80 58 Z" fill="#E0793A"/><ellipse cx="70" cy="58" rx="12" ry="9" fill="#FBF6E8"/><circle cx="38" cy="52" r="3" fill="#5B8C4A"/><circle cx="46" cy="55" r="3" fill="#5B8C4A"/><circle cx="54" cy="50" r="3" fill="#5B8C4A"/><circle cx="30" cy="58" r="3" fill="#5B8C4A"/></svg>`,
-
+    id:'lentil', title:'Linsen-Curry mit Reis', tag:'Meal Prep', baseServings:4, custom:false,
+    emoji:'🍛', color:'#E8A33D', light:'#FDF3E3',
+    svg:`<svg class="food-icon" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#FFF9EC" stroke="#F2E2BE" stroke-width="2"/><ellipse cx="50" cy="60" rx="35" ry="18" fill="#FDF6E3"/><path d="M20 55 A32 16 0 0 1 55 46 A30 15 0 0 1 80 58 Z" fill="#E0793A"/><ellipse cx="70" cy="58" rx="12" ry="9" fill="#FBF6E8"/><circle cx="38" cy="52" r="3" fill="#5B8C4A"/><circle cx="46" cy="55" r="3" fill="#5B8C4A"/><circle cx="54" cy="50" r="3" fill="#5B8C4A"/><circle cx="30" cy="58" r="3" fill="#5B8C4A"/></svg>`,
     kcal:430, protein:22, carbs:65, sugar:8, fat:9, fiber:12, sodium:650,
     desc:'Pflanzliches Protein, sehr günstig, extrem ballaststoffreich.',
     ingredients:[
@@ -362,9 +322,9 @@ const recipes = [
     notes:'Geringerer Proteingehalt als die Fleisch-Gerichte — an diesem Tag lohnt sich ein zusätzlicher Protein-Shake. Linsen brauchen kein Einweichen. Hält 3 Tage, wird beim Aufwärmen noch besser.'
   },
   {
-    id:'chili', title:'Chili con Carne', tag:'Meal Prep', baseServings:4,
-    emoji:'🌶️', color:'#C1502E', light:'#FBEAE4',    svg:`<svg class="food-icon" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#FDF2EE" stroke="#F5DAD0" stroke-width="2"/><ellipse cx="50" cy="60" rx="35" ry="18" fill="#FBEAE4"/><path d="M20 58 A32 15 0 0 1 80 58 Z" fill="#A8432A"/><circle cx="34" cy="54" r="4" fill="#8B2E1E"/><circle cx="44" cy="58" r="4" fill="#8B2E1E"/><circle cx="56" cy="53" r="4" fill="#8B2E1E"/><circle cx="66" cy="57" r="4" fill="#8B2E1E"/><ellipse cx="42" cy="46" rx="9" ry="6" fill="#F0D9A8"/><ellipse cx="60" cy="44" rx="8" ry="6" fill="#F0D9A8"/></svg>`,
-
+    id:'chili', title:'Chili con Carne', tag:'Meal Prep', baseServings:4, custom:false,
+    emoji:'🌶️', color:'#C1502E', light:'#FBEAE4',
+    svg:`<svg class="food-icon" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#FDF2EE" stroke="#F5DAD0" stroke-width="2"/><ellipse cx="50" cy="60" rx="35" ry="18" fill="#FBEAE4"/><path d="M20 58 A32 15 0 0 1 80 58 Z" fill="#A8432A"/><circle cx="34" cy="54" r="4" fill="#8B2E1E"/><circle cx="44" cy="58" r="4" fill="#8B2E1E"/><circle cx="56" cy="53" r="4" fill="#8B2E1E"/><circle cx="66" cy="57" r="4" fill="#8B2E1E"/><ellipse cx="42" cy="46" rx="9" ry="6" fill="#F0D9A8"/><ellipse cx="60" cy="44" rx="8" ry="6" fill="#F0D9A8"/></svg>`,
     kcal:490, protein:34, carbs:50, sugar:7, fat:14, fiber:10, sodium:800,
     desc:'Andere Kohlenhydratquelle, viel Eisen & Ballaststoffe aus den Bohnen.',
     ingredients:[
@@ -393,9 +353,9 @@ const recipes = [
     notes:'Chili schmeckt am nächsten Tag noch besser — ideal für die Büro-Box. Kartoffeln separat kochen, damit sie beim Aufwärmen nicht matschig werden.'
   },
   {
-    id:'eggs', title:'Pfannenrührei', tag:'Wochenende', baseServings:2,
-    emoji:'🍳', color:'#F0B429', light:'#FEF6E0',    svg:`<svg class="food-icon" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#2B2B28" opacity="0.06"/><circle cx="50" cy="50" r="42" fill="#EDEAE2" stroke="#D8D4C6" stroke-width="3"/><ellipse cx="38" cy="45" rx="18" ry="14" fill="#FFFDF6"/><circle cx="38" cy="45" r="8" fill="#F0B429"/><ellipse cx="62" cy="58" rx="15" ry="11" fill="#FFFDF6"/><circle cx="63" cy="58" r="6" fill="#F0B429"/><rect x="55" y="30" width="14" height="6" rx="3" fill="#C1502E" transform="rotate(20 62 33)"/><circle cx="30" cy="65" r="4" fill="#D6462B"/><circle cx="46" cy="68" r="4" fill="#D6462B"/></svg>`,
-
+    id:'eggs', title:'Pfannenrührei', tag:'Wochenende', baseServings:2, custom:false,
+    emoji:'🍳', color:'#F0B429', light:'#FEF6E0',
+    svg:`<svg class="food-icon" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#2B2B28" opacity="0.06"/><circle cx="50" cy="50" r="42" fill="#EDEAE2" stroke="#D8D4C6" stroke-width="3"/><ellipse cx="38" cy="45" rx="18" ry="14" fill="#FFFDF6"/><circle cx="38" cy="45" r="8" fill="#F0B429"/><ellipse cx="62" cy="58" rx="15" ry="11" fill="#FFFDF6"/><circle cx="63" cy="58" r="6" fill="#F0B429"/><rect x="55" y="30" width="14" height="6" rx="3" fill="#C1502E" transform="rotate(20 62 33)"/><circle cx="30" cy="65" r="4" fill="#D6462B"/><circle cx="46" cy="68" r="4" fill="#D6462B"/></svg>`,
     kcal:380, protein:35, carbs:8, sugar:5, fat:22, fiber:2, sodium:700,
     desc:'Wochenend-/Frühstücksrezept — nicht fürs Meal Prep gedacht, Eier schmecken frisch am besten.',
     ingredients:[
@@ -420,119 +380,131 @@ const recipes = [
   }
 ];
 
-const shoppingList = [
-  {cat:'Fleisch & Wurst', items:[
-    {amt:'900g',name:'Mageres Rinderhackfleisch (2x 500g/400g)'},
-    {amt:'600g',name:'Pouletbrust'},
-    {amt:'100g',name:'Kochschinken'}
-  ]},
-  {cat:'Milchprodukte & Eier', items:[
-    {amt:'6 Stk',name:'Eier'},
-    {amt:'100g',name:'Magerquark oder Hüttenkäse'}
-  ]},
-  {cat:'Frisches Gemüse', items:[
-    {amt:'4 Stk',name:'Zwiebeln'},
-    {amt:'1 Knolle',name:'Knoblauch (ca. 11 Zehen gebraucht)'},
-    {amt:'4 Stk',name:'Peperoni/Paprika (rot/gelb gemischt)'},
-    {amt:'2 Stk',name:'Karotten'},
-    {amt:'400g',name:'Brokkoli (frisch oder TK)'},
-    {amt:'700g',name:'Kartoffeln, festkochend'},
-    {amt:'100g',name:'Cherrytomaten'},
-    {amt:'150g',name:'Frischer Blattspinat'}
-  ]},
-  {cat:'Konserven & Trockenware', items:[
-    {amt:'300g',name:'Vollkorn-Pasta'},
-    {amt:'550g',name:'Reis (Basmati/Vollkorn)'},
-    {amt:'250g',name:'Rote Linsen (getrocknet)'},
-    {amt:'800g',name:'Passierte Tomaten'},
-    {amt:'2 Dosen',name:'Gehackte Tomaten (à 400g)'},
-    {amt:'200ml',name:'Kokosmilch (light)'},
-    {amt:'400g',name:'Kidney-Bohnen (Dose)'}
-  ]},
-  {cat:'Gewürze / Sonstiges', items:[
-    {amt:'~100ml',name:'Olivenöl'},
-    {amt:'4 EL',name:'Sojasauce'},
-    {amt:'',name:'Salz'},
-    {amt:'',name:'Pfeffer'},
-    {amt:'',name:'Getrockneter Oregano'},
-    {amt:'',name:'Currypulver'},
-    {amt:'',name:'Paprikapulver'},
-    {amt:'',name:'Kreuzkümmel (gemahlen)'}
-  ]}
-];
+/* ---------- persistence ---------- */
+const STORAGE_KEY = 'wgkueche_data_v1';
+function loadStore(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return {customRecipes:[], hiddenDefaultIds:[]};
+    const parsed = JSON.parse(raw);
+    return {customRecipes:parsed.customRecipes||[], hiddenDefaultIds:parsed.hiddenDefaultIds||[]};
+  }catch(e){ return {customRecipes:[], hiddenDefaultIds:[]}; }
+}
+function saveStore(store){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); }catch(e){ alert('Speichern fehlgeschlagen — Browser-Speicher evtl. voll.'); }
+}
+let store = loadStore();
 
-const ovBody = document.getElementById('overview-body');
-recipes.forEach(r=>{
-  const tr = document.createElement('tr');
-  tr.innerHTML = `<td>${r.emoji} ${r.title}</td><td>${r.kcal}</td><td>${r.protein}g</td><td>${r.carbs}g</td><td>${r.sugar}g</td><td>${r.fat}g</td><td>${r.fiber}g</td><td>${r.sodium}mg</td>`;
-  ovBody.appendChild(tr);
-});
+function getActiveRecipes(){
+  const defs = defaultRecipes.filter(r=>!store.hiddenDefaultIds.includes(r.id));
+  return defs.concat(store.customRecipes);
+}
 
-const selectEl = document.getElementById('recipe-select');
-const cardsWrap = document.getElementById('recipe-cards');
-const servingsState = {};
-recipes.forEach(r=>{ servingsState[r.id] = r.baseServings; });
-
+/* ---------- shared helpers ---------- */
 function fmtAmount(n){ if(Number.isInteger(n)) return n; return Math.round(n*10)/10; }
 function ingredientMap(recipe){ const m={}; recipe.ingredients.forEach(i=>m[i.id]=i); return m; }
 
-recipes.forEach((r,idx)=>{
-  const opt = document.createElement('option');
-  opt.value = r.id;
-  opt.textContent = r.emoji + '  ' + r.title;
-  if(idx===0) opt.selected = true;
-  selectEl.appendChild(opt);
-
-  const card = document.createElement('div');
-  card.className = 'recipe-card' + (idx===0?' active':'');
-  card.id = 'card-'+r.id;
-  card.innerHTML = `
-    <div class="banner" style="background:${r.light}">
-      ${r.svg}
-      <div class="tag-chip">${r.tag}</div>
-    </div>
-    <div class="recipe-inner">
-      <h2>${r.title}</h2>
-      <div class="desc">${r.desc}</div>
-      <div class="macros">
-        <div class="macro-pill kcal"><span class="val">${r.kcal}</span><span class="lbl">kcal</span></div>
-        <div class="macro-pill protein"><span class="val">${r.protein}g</span><span class="lbl">Protein</span></div>
-        <div class="macro-pill carbs"><span class="val">${r.carbs}g</span><span class="lbl">Carbs</span></div>
-        <div class="macro-pill fat"><span class="val">${r.fat}g</span><span class="lbl">Fett</span></div>
-        <div class="macro-pill fiber"><span class="val">${r.fiber}g</span><span class="lbl">Faser</span></div>
-      </div>
-      <div class="servings-row">
-        <span>Portionen</span>
-        <div class="stepper">
-          <button class="dec" data-id="${r.id}">−</button>
-          <span class="count" id="count-${r.id}">${r.baseServings}</span>
-          <button class="inc" data-id="${r.id}">+</button>
-        </div>
-        <span style="color:var(--muted)">Basis: ${r.baseServings}</span>
-      </div>
-      <h3 class="section-label">Zutaten</h3>
-      <ul class="ingredients" id="ing-${r.id}"></ul>
-      <h3 class="section-label">Zubereitung</h3>
-      <ol class="steps" id="steps-${r.id}"></ol>
-    </div>
-    <div class="notes-box">${r.notes}</div>
-  `;
-  cardsWrap.appendChild(card);
-  renderIngredients(r);
-  renderSteps(r);
-});
-
-function selectRecipe(id){
-  recipes.forEach(r=>{
-    document.getElementById('card-'+r.id).classList.toggle('active', r.id===id);
-  });
-  selectEl.value = id;
-  window.scrollTo({top:0,behavior:'smooth'});
+const CATEGORY_RULES = [
+  {name:'Fleisch & Wurst', kws:['hackfleisch','pouletbrust','poulet','schinken','rind','huhn','pute','fleisch','wurst','speck','hähnchen']},
+  {name:'Fisch & Meeresfrüchte', kws:['lachs','fisch','thunfisch','garnelen']},
+  {name:'Milchprodukte & Eier', kws:['ei','eier','quark','käse','joghurt','milch','butter','rahm','sahne','hüttenkäse']},
+  {name:'Frisches Gemüse & Obst', kws:['zwiebel','knoblauch','peperoni','paprika','karotte','brokkoli','kartoffel','tomate','spinat','salat','gurke','zucchini','apfel','banane','zitrone','limette','cherrytomate']},
+  {name:'Konserven & Trockenware', kws:['pasta','reis','linsen','bohnen','dose','kokosmilch','nudel','mehl','haferflocken']},
+  {name:'Gewürze & Sonstiges', kws:['salz','pfeffer','oregano','curry','paprikapulver','kreuzkümmel','öl','sojasauce','essig','zucker','honig']}
+];
+function categorize(name){
+  const lower = name.toLowerCase();
+  for(const cat of CATEGORY_RULES){ if(cat.kws.some(k=>lower.includes(k))) return cat.name; }
+  return 'Sonstiges';
 }
-selectEl.addEventListener('change', ()=> selectRecipe(selectEl.value));
+
+let servingsState = {};
+function initServingsState(){
+  servingsState = {};
+  getActiveRecipes().forEach(r=>{ servingsState[r.id] = servingsState[r.id] || r.baseServings; });
+}
+
+/* ---------- render: overview ---------- */
+function renderOverview(){
+  const ovBody = document.getElementById('overview-body');
+  ovBody.innerHTML = '';
+  getActiveRecipes().forEach(r=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${r.emoji||''} ${r.title}</td><td>${r.kcal||'–'}</td><td>${r.protein||0}g</td><td>${r.carbs||0}g</td><td>${r.sugar||0}g</td><td>${r.fat||0}g</td><td>${r.fiber||0}g</td><td>${r.sodium||0}mg</td>`;
+    ovBody.appendChild(tr);
+  });
+}
+
+/* ---------- render: recipes ---------- */
+const selectEl = document.getElementById('recipe-select');
+const cardsWrap = document.getElementById('recipe-cards');
+let currentRecipeId = null;
+
+function renderRecipes(){
+  const active = getActiveRecipes();
+  if(active.length===0){
+    selectEl.innerHTML = '<option>Keine Rezepte vorhanden</option>';
+    cardsWrap.innerHTML = '<div class="card">Noch keine Rezepte. Tippe oben auf + um eins hinzuzufügen.</div>';
+    return;
+  }
+  if(!active.find(r=>r.id===currentRecipeId)) currentRecipeId = active[0].id;
+
+  selectEl.innerHTML = '';
+  active.forEach(r=>{
+    const opt = document.createElement('option');
+    opt.value = r.id;
+    opt.textContent = (r.emoji||'🍽️') + '  ' + r.title;
+    if(r.id===currentRecipeId) opt.selected = true;
+    selectEl.appendChild(opt);
+  });
+
+  cardsWrap.innerHTML = '';
+  active.forEach(r=>{
+    const card = document.createElement('div');
+    card.className = 'recipe-card' + (r.id===currentRecipeId ? ' active' : '');
+    card.id = 'card-'+r.id;
+    const bannerContent = r.svg ? r.svg : `<span style="font-size:56px;">${r.emoji||'🍽️'}</span>`;
+    card.innerHTML = `
+      <div class="banner" style="background:${r.light||'#F4F0EA'}">
+        <button class="del-chip" data-id="${r.id}" title="Rezept löschen">🗑</button>
+        ${bannerContent}
+        <div class="tag-chip">${r.tag||''}</div>
+      </div>
+      <div class="recipe-inner">
+        <h2>${r.title}</h2>
+        <div class="desc">${r.desc||''}</div>
+        <div class="macros">
+          <div class="macro-pill kcal"><span class="val">${r.kcal||0}</span><span class="lbl">kcal</span></div>
+          <div class="macro-pill protein"><span class="val">${r.protein||0}g</span><span class="lbl">Protein</span></div>
+          <div class="macro-pill carbs"><span class="val">${r.carbs||0}g</span><span class="lbl">Carbs</span></div>
+          <div class="macro-pill fat"><span class="val">${r.fat||0}g</span><span class="lbl">Fett</span></div>
+          <div class="macro-pill fiber"><span class="val">${r.fiber||0}g</span><span class="lbl">Faser</span></div>
+        </div>
+        <div class="servings-row">
+          <span>Portionen</span>
+          <div class="stepper">
+            <button class="dec" data-id="${r.id}">−</button>
+            <span class="count" id="count-${r.id}">${servingsState[r.id]}</span>
+            <button class="inc" data-id="${r.id}">+</button>
+          </div>
+          <span style="color:var(--muted)">Basis: ${r.baseServings}</span>
+        </div>
+        <h3 class="section-label">Zutaten</h3>
+        <ul class="ingredients" id="ing-${r.id}"></ul>
+        <h3 class="section-label">Zubereitung</h3>
+        <ol class="steps" id="steps-${r.id}"></ol>
+      </div>
+      <div class="notes-box">${r.notes||''}</div>
+    `;
+    cardsWrap.appendChild(card);
+    renderIngredients(r);
+    renderSteps(r);
+  });
+}
 
 function renderIngredients(r){
   const ul = document.getElementById('ing-'+r.id);
+  if(!ul) return;
   ul.innerHTML='';
   const mult = servingsState[r.id] / r.baseServings;
   r.ingredients.forEach(i=>{
@@ -546,11 +518,12 @@ function renderIngredients(r){
 
 function renderSteps(r){
   const ol = document.getElementById('steps-'+r.id);
+  if(!ol) return;
   ol.innerHTML='';
   const imap = ingredientMap(r);
   const mult = servingsState[r.id] / r.baseServings;
-  r.steps.forEach(s=>{
-    const text = s.text.replace(/\{(\w+)\}/g, (m,key)=>{
+  r.steps.forEach((s,i)=>{
+    const text = (s.text||'').replace(/\{(\w+)\}/g, (m,key)=>{
       const ing = imap[key];
       if(!ing) return m;
       const amt = fmtAmount(ing.amount*mult);
@@ -558,28 +531,36 @@ function renderSteps(r){
     });
     const li = document.createElement('li');
     li.innerHTML = `
-      <div class="num" style="background:${r.color}">${''}</div>
+      <div class="num" style="background:${r.color||'#8A5FBF'}">${i+1}</div>
       <div class="body">
-        <div class="step-title">${s.title}${s.heat?`<span class="heat">${s.heat}</span>`:''}</div>
+        <div class="step-title">${s.title||''}${s.heat?`<span class="heat">${s.heat}</span>`:''}</div>
         <div class="step-text">${text}</div>
         ${s.timer?`<button class="timer-btn" data-secs="${s.timer}">⏱ ${Math.round(s.timer/60)} Min</button><span class="timer-display"></span>`:''}
       </div>
     `;
     ol.appendChild(li);
   });
-  ol.querySelectorAll('.num').forEach((el,i)=>{ el.textContent = i+1; });
 }
+
+selectEl.addEventListener('change', ()=>{
+  currentRecipeId = selectEl.value;
+  document.querySelectorAll('.recipe-card').forEach(c=>c.classList.remove('active'));
+  const target = document.getElementById('card-'+currentRecipeId);
+  if(target) target.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
 
 cardsWrap.addEventListener('click', e=>{
   if(e.target.classList.contains('inc') || e.target.classList.contains('dec')){
     const id = e.target.dataset.id;
-    const r = recipes.find(x=>x.id===id);
+    const r = getActiveRecipes().find(x=>x.id===id);
     let val = servingsState[id];
     val = e.target.classList.contains('inc') ? val+1 : Math.max(1,val-1);
     servingsState[id]=val;
     document.getElementById('count-'+id).textContent = val;
     renderIngredients(r);
     renderSteps(r);
+    renderShopping();
   }
   if(e.target.classList.contains('timer-btn')){
     const btn = e.target;
@@ -593,42 +574,80 @@ cardsWrap.addEventListener('click', e=>{
       secs--;
       const m = Math.floor(secs/60), s = secs%60;
       display.textContent = `${m}:${s.toString().padStart(2,'0')}`;
-      if(secs<=0){
-        clearInterval(iv);
-        display.textContent = 'Fertig ⏰';
-        btn.textContent = orig;
-        delete btn.dataset.running;
-      }
+      if(secs<=0){ clearInterval(iv); display.textContent='Fertig ⏰'; btn.textContent=orig; delete btn.dataset.running; }
     },1000);
+  }
+  if(e.target.classList.contains('del-chip')){
+    const id = e.target.dataset.id;
+    const r = getActiveRecipes().find(x=>x.id===id);
+    if(!confirm(`"${r.title}" wirklich löschen?`)) return;
+    if(r.custom){
+      store.customRecipes = store.customRecipes.filter(x=>x.id!==id);
+    }else{
+      store.hiddenDefaultIds.push(id);
+    }
+    saveStore(store);
+    currentRecipeId = null;
+    initServingsState();
+    renderAll();
   }
 });
 
-const shopView = document.getElementById('view-shopping');
-shoppingList.forEach(cat=>{
-  const div = document.createElement('div');
-  div.className='card shop-cat';
-  const ul = document.createElement('ul');
-  ul.className='shop-list';
-  cat.items.forEach(it=>{
-    const li = document.createElement('li');
-    li.innerHTML = `<input type="checkbox">${it.amt?`<span class="amt">${it.amt}</span>`:'<span class="amt"></span>'}<span>${it.name}</span>`;
-    li.querySelector('input').addEventListener('change', e=>{ li.classList.toggle('checked', e.target.checked); });
-    ul.appendChild(li);
+/* ---------- render: shopping ---------- */
+function renderShopping(){
+  const shopView = document.getElementById('view-shopping');
+  shopView.innerHTML = '';
+  const combined = {};
+  getActiveRecipes().forEach(r=>{
+    const mult = servingsState[r.id] / r.baseServings;
+    r.ingredients.forEach(i=>{
+      const key = i.name.toLowerCase()+'|'+(i.unit||'');
+      const amt = i.amount*mult;
+      if(!combined[key]) combined[key] = {name:i.name, unit:i.unit||'', amount:0};
+      combined[key].amount += amt;
+    });
   });
-  div.innerHTML = `<h3>${cat.cat}</h3>`;
-  div.appendChild(ul);
-  shopView.appendChild(div);
-});
-const resetRow = document.createElement('div');
-resetRow.className='reset-row';
-resetRow.innerHTML = `<button id="reset-shop">Alle Häkchen zurücksetzen</button>`;
-shopView.appendChild(resetRow);
-document.getElementById('reset-shop').addEventListener('click',()=>{
-  shopView.querySelectorAll('input[type=checkbox]').forEach(cb=>{
-    cb.checked=false; cb.closest('li').classList.remove('checked');
+  const grouped = {};
+  Object.values(combined).forEach(item=>{
+    const cat = categorize(item.name);
+    if(!grouped[cat]) grouped[cat]=[];
+    grouped[cat].push(item);
   });
-});
+  const order = CATEGORY_RULES.map(c=>c.name).concat(['Sonstiges']);
+  order.forEach(catName=>{
+    if(!grouped[catName]) return;
+    const div = document.createElement('div');
+    div.className='card shop-cat';
+    const ul = document.createElement('ul');
+    ul.className='shop-list';
+    grouped[catName].sort((a,b)=>a.name.localeCompare(b.name)).forEach(item=>{
+      const li = document.createElement('li');
+      const amtStr = item.amount>0 ? `${fmtAmount(item.amount)}${item.unit?' '+item.unit:''}` : '';
+      li.innerHTML = `<input type="checkbox"><span class="amt">${amtStr}</span><span>${item.name}</span>`;
+      li.querySelector('input').addEventListener('change', e=>{ li.classList.toggle('checked', e.target.checked); });
+      ul.appendChild(li);
+    });
+    div.innerHTML = `<h3>${catName}</h3>`;
+    div.appendChild(ul);
+    shopView.appendChild(div);
+  });
+  const resetRow = document.createElement('div');
+  resetRow.className='reset-row';
+  resetRow.innerHTML = `<button id="reset-shop">Alle Häkchen zurücksetzen</button>`;
+  shopView.appendChild(resetRow);
+  document.getElementById('reset-shop').addEventListener('click',()=>{
+    shopView.querySelectorAll('input[type=checkbox]').forEach(cb=>{ cb.checked=false; cb.closest('li').classList.remove('checked'); });
+  });
+}
 
+/* ---------- render all ---------- */
+function renderAll(){
+  renderOverview();
+  renderRecipes();
+  renderShopping();
+}
+
+/* ---------- tabs ---------- */
 document.querySelectorAll('.tab-btn').forEach(btn=>{
   btn.addEventListener('click', ()=>{
     document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
@@ -638,6 +657,152 @@ document.querySelectorAll('.tab-btn').forEach(btn=>{
     window.scrollTo({top:0,behavior:'smooth'});
   });
 });
+
+/* ---------- backup export/import ---------- */
+document.getElementById('btn-export').addEventListener('click', ()=>{
+  const blob = new Blob([JSON.stringify(store,null,2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'wgkueche-backup.json';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+});
+document.getElementById('btn-import').addEventListener('click', ()=>{
+  document.getElementById('file-import').click();
+});
+document.getElementById('file-import').addEventListener('change', e=>{
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ev=>{
+    try{
+      const parsed = JSON.parse(ev.target.result);
+      store = {customRecipes:parsed.customRecipes||[], hiddenDefaultIds:parsed.hiddenDefaultIds||[]};
+      saveStore(store);
+      initServingsState();
+      renderAll();
+      alert('Backup erfolgreich importiert!');
+    }catch(err){ alert('Datei konnte nicht gelesen werden — ist es die richtige Backup-Datei?'); }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+});
+
+/* ---------- add recipe modal ---------- */
+const overlay = document.getElementById('modal-overlay');
+const form = document.getElementById('recipe-form');
+const emojiPicker = document.getElementById('emoji-picker');
+let selectedEmoji = EMOJI_OPTIONS[0];
+
+EMOJI_OPTIONS.forEach((em,i)=>{
+  const b = document.createElement('button');
+  b.type='button'; b.textContent = em;
+  if(i===0) b.classList.add('sel');
+  b.addEventListener('click', ()=>{
+    emojiPicker.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));
+    b.classList.add('sel');
+    selectedEmoji = em;
+  });
+  emojiPicker.appendChild(b);
+});
+
+function openModal(){
+  form.reset();
+  document.getElementById('ing-rows').innerHTML='';
+  document.getElementById('step-rows').innerHTML='';
+  addIngRow(); addIngRow();
+  addStepRow(); addStepRow();
+  selectedEmoji = EMOJI_OPTIONS[0];
+  emojiPicker.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('sel', i===0));
+  overlay.classList.add('active');
+}
+function closeModal(){ overlay.classList.remove('active'); }
+
+document.getElementById('btn-add-recipe').addEventListener('click', openModal);
+document.getElementById('btn-cancel-modal').addEventListener('click', closeModal);
+overlay.addEventListener('click', e=>{ if(e.target===overlay) closeModal(); });
+
+function addIngRow(){
+  const wrap = document.getElementById('ing-rows');
+  const row = document.createElement('div');
+  row.className='dyn-row';
+  row.innerHTML = `
+    <input type="text" placeholder="Menge" class="ing-amt" style="width:70px;">
+    <input type="text" placeholder="Einheit (g, Stk...)" class="ing-unit" style="width:100px;">
+    <input type="text" placeholder="Zutat" class="ing-name" style="flex:1;">
+    <button type="button" class="rm">×</button>
+  `;
+  row.querySelector('.rm').addEventListener('click', ()=>row.remove());
+  wrap.appendChild(row);
+}
+function addStepRow(){
+  const wrap = document.getElementById('step-rows');
+  const row = document.createElement('div');
+  row.className='dyn-row';
+  row.innerHTML = `
+    <input type="text" placeholder="Titel (z.B. Anbraten)" class="step-title" style="width:140px;">
+    <input type="text" placeholder="Hitze (optional)" class="step-heat" style="width:100px;">
+    <input type="text" placeholder="Beschreibung" class="step-text" style="flex:1;">
+    <button type="button" class="rm">×</button>
+  `;
+  row.querySelector('.rm').addEventListener('click', ()=>row.remove());
+  wrap.appendChild(row);
+}
+document.getElementById('add-ing-row').addEventListener('click', addIngRow);
+document.getElementById('add-step-row').addEventListener('click', addStepRow);
+
+form.addEventListener('submit', e=>{
+  e.preventDefault();
+  const title = document.getElementById('f-title').value.trim();
+  if(!title){ alert('Bitte einen Titel eingeben.'); return; }
+
+  const ingredients = [];
+  document.querySelectorAll('#ing-rows .dyn-row').forEach((row,i)=>{
+    const name = row.querySelector('.ing-name').value.trim();
+    if(!name) return;
+    const amount = parseFloat(row.querySelector('.ing-amt').value) || 0;
+    const unit = row.querySelector('.ing-unit').value.trim();
+    ingredients.push({id:'ci'+i, name, amount, unit});
+  });
+  const steps = [];
+  document.querySelectorAll('#step-rows .dyn-row').forEach(row=>{
+    const text = row.querySelector('.step-text').value.trim();
+    if(!text) return;
+    const stitle = row.querySelector('.step-title').value.trim();
+    const heat = row.querySelector('.step-heat').value.trim();
+    steps.push({title:stitle||'Schritt', heat: heat||null, text, timer:null});
+  });
+
+  const palette = COLOR_PALETTE[Math.floor(Math.random()*COLOR_PALETTE.length)];
+  const newRecipe = {
+    id:'custom_'+Date.now(),
+    title, custom:true,
+    tag: document.getElementById('f-tag').value.trim() || 'Eigenes Rezept',
+    baseServings: parseInt(document.getElementById('f-servings').value)||4,
+    emoji: selectedEmoji,
+    color: palette.color, light: palette.light, svg:null,
+    kcal: parseFloat(document.getElementById('f-kcal').value)||0,
+    protein: parseFloat(document.getElementById('f-protein').value)||0,
+    carbs: parseFloat(document.getElementById('f-carbs').value)||0,
+    sugar: parseFloat(document.getElementById('f-sugar').value)||0,
+    fat: parseFloat(document.getElementById('f-fat').value)||0,
+    fiber: parseFloat(document.getElementById('f-fiber').value)||0,
+    sodium: parseFloat(document.getElementById('f-sodium').value)||0,
+    desc: document.getElementById('f-desc').value.trim(),
+    notes: document.getElementById('f-notes').value.trim(),
+    ingredients, steps
+  };
+  store.customRecipes.push(newRecipe);
+  saveStore(store);
+  currentRecipeId = newRecipe.id;
+  initServingsState();
+  renderAll();
+  closeModal();
+});
+
+/* ---------- init ---------- */
+initServingsState();
+renderAll();
 </script>
 </body>
 </html>
