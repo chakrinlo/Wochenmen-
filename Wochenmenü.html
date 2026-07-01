@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WG Küche — Wochenmenü</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF8F4;
+    --card:#FFFFFF;
+    --ink:#2B2B28;
+    --ink-soft:#6E6D66;
+    --muted:#A6A49B;
+    --border:#EEEBE2;
+    --protein:#4C6FE7;
+    --carbs:#E8A33D;
+    --fat:#E0678B;
+    --fiber:#4C9F70;
+    --radius:20px;
+    --shadow:0 2px 10px rgba(43,43,40,0.06), 0 1px 2px rgba(43,43,40,0.04);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .display{font-family:'Quicksand',sans-serif; font-weight:700;}
+
+  header{
+    padding:36px 20px 20px;
+    max-width:720px;
+    margin:0 auto;
+  }
+  header .eyebrow{
+    font-size:12px; font-weight:600; letter-spacing:0.08em;
+    color:var(--muted); text-transform:uppercase; margin-bottom:6px;
+  }
+  header h1{
+    font-family:'Quicksand',sans-serif; font-weight:700;
+    font-size:clamp(28px,6vw,38px); margin:0 0 8px;
+  }
+  header p{ color:var(--ink-soft); font-size:14.5px; margin:0; max-width:480px; }
+
+  nav.main-nav{
+    position:sticky; top:0; z-index:30;
+    background:rgba(250,248,244,0.92);
+    backdrop-filter:blur(8px);
+    padding:10px 20px;
+    display:flex; gap:8px;
+    max-width:720px; margin:0 auto;
+    border-bottom:1px solid var(--border);
+  }
+  nav.main-nav button{
+    flex:1;
+    font-family:'Quicksand',sans-serif; font-weight:600; font-size:14px;
+    padding:10px 12px; border-radius:999px; border:none;
+    background:transparent; color:var(--ink-soft); cursor:pointer;
+    transition:background .15s, color .15s;
+  }
+  nav.main-nav button.active{ background:var(--ink); color:#fff; }
+  nav.main-nav button:hover:not(.active){ background:var(--border); }
+
+  main{max-width:720px; margin:0 auto; padding:24px 20px 100px;}
+  section.view{display:none;}
+  section.view.active{display:block;}
+
+  /* recipe dropdown */
+  .select-wrap{ margin-bottom:18px; position:relative; }
+  .select-wrap::after{
+    content:'▾'; position:absolute; right:18px; top:50%; transform:translateY(-50%);
+    pointer-events:none; color:var(--ink-soft); font-size:14px;
+  }
+  select.recipe-select{
+    width:100%; appearance:none; -webkit-appearance:none;
+    font-family:'Quicksand',sans-serif; font-weight:700; font-size:16px;
+    padding:16px 44px 16px 18px; border-radius:16px; border:1.5px solid var(--border);
+    background:#fff; color:var(--ink); cursor:pointer;
+    box-shadow:var(--shadow);
+  }
+  select.recipe-select:focus{ outline:2px solid var(--ink); outline-offset:2px; }
+
+  .food-icon{ width:100px; height:100px; }
+
+  /* overview card */
+  .card{
+    background:var(--card); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:20px; margin-bottom:16px;
+  }
+  table{width:100%; border-collapse:collapse; font-size:13.5px;}
+  thead th{
+    text-align:left; font-weight:600; color:var(--ink-soft);
+    padding:8px 10px; font-size:12px; text-transform:uppercase; letter-spacing:0.04em;
+    border-bottom:2px solid var(--border);
+  }
+  tbody td{ padding:10px; border-bottom:1px solid var(--border); }
+  tbody td:first-child{font-weight:600;}
+  tbody tr:last-child td{border-bottom:none;}
+  .overview-scroll{overflow-x:auto;}
+
+  .note-card{
+    background:#FDF3E3; border-radius:var(--radius); padding:16px 18px;
+    font-size:13.5px; color:var(--ink-soft); border:1px solid #F5E3C4;
+  }
+  .note-card strong{color:var(--ink);}
+
+  /* recipe card */
+  .recipe-card{
+    display:none;
+    background:var(--card); border-radius:var(--radius);
+    box-shadow:var(--shadow); overflow:hidden;
+  }
+  .recipe-card.active{display:block;}
+  .banner{
+    height:130px; display:flex; align-items:center; justify-content:center;
+    font-size:60px; position:relative;
+  }
+  .banner .tag-chip{
+    position:absolute; top:14px; right:14px;
+    background:rgba(255,255,255,0.85); backdrop-filter:blur(4px);
+    font-family:'Quicksand',sans-serif; font-weight:700; font-size:11px;
+    padding:5px 12px; border-radius:999px; color:var(--ink);
+  }
+  .recipe-inner{padding:22px;}
+  .recipe-inner h2{
+    font-family:'Quicksand',sans-serif; font-weight:700; font-size:24px; margin:0 0 4px;
+  }
+  .recipe-inner .desc{color:var(--ink-soft); font-size:14px; margin-bottom:18px;}
+
+  .macros{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px;}
+  .macro-pill{
+    display:flex; flex-direction:column; align-items:center; gap:2px;
+    padding:8px 14px; border-radius:14px; background:var(--bg);
+    min-width:64px;
+  }
+  .macro-pill .val{font-family:'Quicksand',sans-serif; font-weight:700; font-size:15px;}
+  .macro-pill .lbl{font-size:10px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:0.03em;}
+  .macro-pill.kcal .val{color:var(--ink);}
+  .macro-pill.protein .val{color:var(--protein);}
+  .macro-pill.carbs .val{color:var(--carbs);}
+  .macro-pill.fat .val{color:var(--fat);}
+  .macro-pill.fiber .val{color:var(--fiber);}
+
+  .servings-row{
+    display:flex; align-items:center; gap:12px; margin-bottom:22px;
+    font-size:13.5px; color:var(--ink-soft);
+  }
+  .stepper{display:flex; align-items:center; gap:0; background:var(--bg); border-radius:999px; padding:4px;}
+  .stepper button{
+    width:30px; height:30px; border-radius:50%; border:none; background:#fff;
+    box-shadow:0 1px 3px rgba(0,0,0,0.08); font-size:16px; cursor:pointer;
+    font-family:'Quicksand',sans-serif; font-weight:700;
+  }
+  .stepper .count{ width:34px; text-align:center; font-weight:700; color:var(--ink); }
+
+  h3.section-label{
+    font-family:'Quicksand',sans-serif; font-weight:700; font-size:15px;
+    margin:0 0 12px;
+  }
+
+  ul.ingredients{list-style:none; margin:0 0 26px; padding:0;}
+  ul.ingredients li{
+    display:flex; align-items:center; gap:12px;
+    padding:9px 4px; border-bottom:1px solid var(--border); font-size:14px;
+  }
+  ul.ingredients li:last-child{border-bottom:none;}
+  ul.ingredients li input[type=checkbox]{
+    width:20px; height:20px; border-radius:6px; accent-color:var(--fiber); flex-shrink:0;
+  }
+  ul.ingredients li .amt{font-weight:700; min-width:66px; color:var(--ink);}
+  ul.ingredients li.checked{opacity:0.4; text-decoration:line-through;}
+
+  ol.steps{list-style:none; margin:0; padding:0;}
+  ol.steps li{
+    display:flex; gap:14px; padding:14px 4px; border-bottom:1px solid var(--border);
+  }
+  ol.steps li:last-child{border-bottom:none;}
+  ol.steps li .num{
+    flex-shrink:0; width:30px; height:30px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Quicksand',sans-serif; font-weight:700; font-size:13px; color:#fff;
+  }
+  ol.steps li .body{flex:1;}
+  ol.steps li .step-title{font-weight:700; margin-bottom:2px; font-size:14.5px;}
+  ol.steps li .heat{
+    display:inline-block; font-size:10px; font-weight:700; letter-spacing:0.03em;
+    background:#FDEDEA; color:#C1502E; padding:3px 9px; border-radius:999px; margin-left:8px;
+  }
+  ol.steps li .step-text{color:var(--ink-soft); font-size:13.5px;}
+  ol.steps li .step-text strong{color:var(--ink);}
+  ol.steps li .timer-btn{
+    margin-top:8px; font-family:'Quicksand',sans-serif; font-weight:600; font-size:12px;
+    background:var(--bg); border:none; padding:6px 14px; border-radius:999px; cursor:pointer;
+  }
+  ol.steps li .timer-btn:hover{background:var(--border);}
+  ol.steps li .timer-display{font-weight:700; margin-left:8px; font-size:13px; color:#C1502E;}
+
+  .notes-box{
+    margin:20px 22px 22px; padding:14px 16px; background:var(--bg);
+    border-radius:14px; font-size:13px; color:var(--ink-soft);
+  }
+
+  /* shopping list */
+  .shop-cat{margin-bottom:8px;}
+  .shop-cat h3{font-family:'Quicksand',sans-serif; font-weight:700; font-size:14.5px; margin:0 0 10px;}
+  ul.shop-list{list-style:none; margin:0 0 22px; padding:0;}
+  ul.shop-list li{
+    display:flex; align-items:center; gap:12px; padding:9px 4px; border-bottom:1px solid var(--border);
+  }
+  ul.shop-list li:last-child{border-bottom:none;}
+  ul.shop-list li input[type=checkbox]{width:20px; height:20px; border-radius:6px; accent-color:var(--fiber); flex-shrink:0;}
+  ul.shop-list li .amt{font-weight:700; min-width:76px; color:var(--fat);}
+  ul.shop-list li.checked{opacity:0.35; text-decoration:line-through;}
+
+  .reset-row{margin-top:6px;}
+  .reset-row button{
+    font-family:'Quicksand',sans-serif; font-weight:600; font-size:13px;
+    background:var(--ink); color:#fff; border:none; padding:10px 18px;
+    border-radius:999px; cursor:pointer;
+  }
+
+  footer{text-align:center; padding:24px; color:var(--muted); font-size:12px;}
+
+  @media (max-width:600px){ .macro-pill{min-width:56px; padding:7px 10px;} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Süsswinkelgasse 1 — Meal Prep Edition</div>
+  <h1 class="display">WG Küche 🍽️</h1>
+  <p>5 Rezepte, abgestimmt auf Abnehmen + Muskelaufbau. Abends kochen, mittags aus der Box.</p>
+</header>
+
+<nav class="main-nav">
+  <button class="tab-btn active" data-view="overview">Übersicht</button>
+  <button class="tab-btn" data-view="recipes">Rezepte</button>
+  <button class="tab-btn" data-view="shopping">Einkaufsliste</button>
+</nav>
+
+<main>
+
+  <section class="view active" id="view-overview">
+    <div class="card overview-scroll">
+      <table>
+        <thead>
+          <tr><th>Rezept</th><th>Kcal</th><th>Protein</th><th>Kohlenh.</th><th>Zucker</th><th>Fett</th><th>Faser</th><th>Natrium</th></tr>
+        </thead>
+        <tbody id="overview-body"></tbody>
+      </table>
+    </div>
+    <div class="note-card">
+      <strong>Hinweis:</strong> Werte sind Schätzungen pro Portion. Am Linsen-Tag (nur 22g Protein) lohnt sich ein zusätzlicher Protein-Shake. Sojasauce in der Hähnchen-Reis-Pfanne treibt das Natrium hoch.
+    </div>
+  </section>
+
+  <section class="view" id="view-recipes">
+    <div class="select-wrap">
+      <select id="recipe-select" class="recipe-select"></select>
+    </div>
+    <div id="recipe-cards"></div>
+  </section>
+
+  <section class="view" id="view-shopping"></section>
+
+</main>
+
+<footer>Für Denis &amp; Robin · Süsswinkelgasse 1, Chur</footer>
+
+<script>
+const recipes = [
+  {
+    id:'pasta', title:'Hackfleisch-Pasta', tag:'Meal Prep', baseServings:4,
+    emoji:'🍝', color:'#E85D4C', light:'#FDEDEA',    svg:`<svg class="food-icon" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#FFF6F0" stroke="#E8DCC8" stroke-width="2"/><ellipse cx="50" cy="58" rx="34" ry="20" fill="#F4E3C1"/><path d="M22 52 Q30 40 40 50 T58 48 T76 54" stroke="#E8B84B" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M26 60 Q36 50 46 58 T64 56 T80 62" stroke="#F0C766" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="40" cy="46" r="7" fill="#C1502E"/><circle cx="58" cy="60" r="6" fill="#C1502E"/><circle cx="66" cy="44" r="5" fill="#C1502E"/><circle cx="34" cy="62" r="4" fill="#5B8C4A"/><circle cx="60" cy="50" r="3" fill="#5B8C4A"/></svg>`,
+
+    kcal:540, protein:38, carbs:55, sugar:9, fat:15, fiber:6, sodium:750,
+    desc:'Klassiker für Anfänger — wenig Zutaten, viel Protein, günstig.',
+    ingredients:[
+      {id:'p1',name:'Vollkorn-Pasta (Penne/Fusilli)',amount:300,unit:'g'},
+      {id:'p2',name:'Mageres Rinderhackfleisch',amount:500,unit:'g'},
+      {id:'p3',name:'Passierte Tomaten',amount:800,unit:'g'},
+      {id:'p4',name:'Zwiebel',amount:2,unit:'Stk'},
+      {id:'p5',name:'Knoblauchzehen',amount:4,unit:'Stk'},
+      {id:'p6',name:'Rote Peperoni',amount:1,unit:'Stk'},
+      {id:'p7',name:'Olivenöl',amount:2,unit:'EL'},
+      {id:'p8',name:'Salz',amount:2,unit:'TL'},
+      {id:'p9',name:'Pfeffer',amount:1,unit:'TL'},
+      {id:'p10',name:'Oregano getrocknet',amount:2,unit:'TL'}
+    ],
+    steps:[
+      {title:'Wasser aufsetzen',heat:'HOCH',text:'Grossen Topf mit Wasser und {p8} auf hoher Stufe aufsetzen und zum Kochen bringen.',timer:300},
+      {title:'Gemüse schneiden',heat:null,text:'{p4}, {p5} und {p6} klein würfeln.',timer:null},
+      {title:'Pasta kochen',heat:'MITTEL-HOCH',text:'{p1} ins kochende Wasser geben, Stufe reduzieren, nach Packungsanweisung kochen (ca. 9-11 Min).',timer:600},
+      {title:'Hackfleisch anbraten',heat:'MITTEL',text:'{p7} in Pfanne erhitzen, Zwiebel/Knoblauch/Peperoni 3 Min andünsten, {p2} dazugeben, krümelig anbraten bis keine rosa Stellen mehr sichtbar sind.',timer:480},
+      {title:'Sauce köcheln',heat:'NIEDRIG-MITTEL',text:'{p3} dazugeben, mit {p9} und {p10} würzen, 8-10 Min köcheln lassen.',timer:480},
+      {title:'Anrichten & aufteilen',heat:null,text:'Pasta abgiessen, mit der Sauce vermischen. 2 Portionen sofort essen, 2 für morgen kühl stellen.',timer:null}
+    ],
+    notes:'2 Portionen direkt für Mittag in Tupperware abfüllen und kühlen. Hält 2-3 Tage im Kühlschrank, gut zum Aufwärmen.'
+  },
+  {
+    id:'chicken', title:'Hähnchen-Reis-Pfanne', tag:'Meal Prep', baseServings:4,
+    emoji:'🍗', color:'#4C9F70', light:'#EAF6EE',    svg:`<svg class="food-icon" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#F2FBF5" stroke="#D9EDDD" stroke-width="2"/><ellipse cx="50" cy="60" rx="35" ry="18" fill="#FBF6E8"/><ellipse cx="38" cy="42" rx="13" ry="9" fill="#D89A5A" transform="rotate(-15 38 42)"/><ellipse cx="60" cy="40" rx="11" ry="8" fill="#C98A4A" transform="rotate(10 60 40)"/><circle cx="30" cy="58" r="5" fill="#5B8C4A"/><circle cx="70" cy="56" r="5" fill="#5B8C4A"/><circle cx="46" cy="64" r="4" fill="#E8A33D"/><circle cx="58" cy="66" r="4" fill="#E8A33D"/><circle cx="40" cy="58" r="3" fill="#FFFDF7"/><circle cx="52" cy="60" r="3" fill="#FFFDF7"/><circle cx="64" cy="62" r="3" fill="#FFFDF7"/></svg>`,
+
+    kcal:460, protein:40, carbs:48, sugar:6, fat:10, fiber:5, sodium:900,
+    desc:'Alles in einer Pfanne, viel Protein und Gemüse.',
+    ingredients:[
+      {id:'c1',name:'Pouletbrust',amount:600,unit:'g'},
+      {id:'c2',name:'Reis (Basmati/Vollkorn)',amount:300,unit:'g'},
+      {id:'c3',name:'Brokkoli',amount:400,unit:'g'},
+      {id:'c4',name:'Karotte',amount:2,unit:'Stk'},
+      {id:'c5',name:'Gelbe Peperoni',amount:1,unit:'Stk'},
+      {id:'c6',name:'Sojasauce',amount:4,unit:'EL'},
+      {id:'c7',name:'Olivenöl oder Sesamöl',amount:2,unit:'EL'},
+      {id:'c8',name:'Knoblauchzehe',amount:2,unit:'Stk'},
+      {id:'c9',name:'Salz',amount:1,unit:'TL'},
+      {id:'c10',name:'Pfeffer',amount:0.5,unit:'TL'}
+    ],
+    steps:[
+      {title:'Reis kochen',heat:'HOCH, dann NIEDRIG',text:'{c2} in Topf mit Wasser aufkochen, dann reduzieren und nach Packungsanweisung fertig kochen.',timer:900},
+      {title:'Zutaten vorbereiten',heat:null,text:'{c1} in mundgerechte Stücke schneiden. {c4} und {c5} in dünne Streifen schneiden. {c8} klein hacken.',timer:null},
+      {title:'Poulet anbraten',heat:'MITTEL-HOCH',text:'{c7} in grosser Pfanne erhitzen. Poulet 5-6 Min anbraten bis goldbraun und durchgegart.',timer:360},
+      {title:'Gemüse dazugeben',heat:'MITTEL-HOCH',text:'{c8}, {c3}, {c4} und {c5} dazugeben, 5-6 Min mitbraten bis leicht weich.',timer:360},
+      {title:'Würzen',heat:'NIEDRIG',text:'{c6} darüber geben, mit {c9} und {c10} abschmecken, verrühren.',timer:null},
+      {title:'Anrichten & aufteilen',heat:null,text:'Mit dem Reis vermischen. 2 Portionen sofort essen, 2 für morgen kühl stellen.',timer:null}
+    ],
+    notes:'2 Portionen sofort für Tupperware abfüllen. Hält 2-3 Tage im Kühlschrank, reheatet sehr gut. Sojasauce ist salzhaltig — bei Bedarf natriumreduzierte Variante nutzen.'
+  },
+  {
+    id:'lentil', title:'Linsen-Curry mit Reis', tag:'Meal Prep', baseServings:4,
+    emoji:'🍛', color:'#E8A33D', light:'#FDF3E3',    svg:`<svg class="food-icon" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#FFF9EC" stroke="#F2E2BE" stroke-width="2"/><ellipse cx="50" cy="60" rx="35" ry="18" fill="#FDF6E3"/><path d="M20 55 A32 16 0 0 1 55 46 A30 15 0 0 1 80 58 Z" fill="#E0793A"/><ellipse cx="70" cy="58" rx="12" ry="9" fill="#FBF6E8"/><circle cx="38" cy="52" r="3" fill="#5B8C4A"/><circle cx="46" cy="55" r="3" fill="#5B8C4A"/><circle cx="54" cy="50" r="3" fill="#5B8C4A"/><circle cx="30" cy="58" r="3" fill="#5B8C4A"/></svg>`,
+
+    kcal:430, protein:22, carbs:65, sugar:8, fat:9, fiber:12, sodium:650,
+    desc:'Pflanzliches Protein, sehr günstig, extrem ballaststoffreich.',
+    ingredients:[
+      {id:'l1',name:'Rote Linsen (getrocknet)',amount:250,unit:'g'},
+      {id:'l2',name:'Reis (Basmati/Vollkorn)',amount:250,unit:'g'},
+      {id:'l3',name:'Zwiebel',amount:1,unit:'Stk'},
+      {id:'l4',name:'Knoblauchzehen',amount:3,unit:'Stk'},
+      {id:'l5',name:'Gehackte Tomaten (Dose)',amount:400,unit:'g'},
+      {id:'l6',name:'Kokosmilch (light)',amount:200,unit:'ml'},
+      {id:'l7',name:'Currypulver',amount:2,unit:'EL'},
+      {id:'l8',name:'Frischer Blattspinat',amount:150,unit:'g'},
+      {id:'l9',name:'Olivenöl',amount:1,unit:'EL'},
+      {id:'l10',name:'Salz',amount:1,unit:'TL'},
+      {id:'l11',name:'Pfeffer',amount:0.5,unit:'TL'}
+    ],
+    steps:[
+      {title:'Reis kochen',heat:'HOCH, dann NIEDRIG',text:'{l2} in separatem Topf mit Wasser aufkochen, dann reduzieren und fertig kochen.',timer:900},
+      {title:'Zwiebel & Knoblauch schneiden',heat:null,text:'{l3} und {l4} klein würfeln.',timer:null},
+      {title:'Anschwitzen',heat:'MITTEL',text:'{l9} in Topf erhitzen, Zwiebel und Knoblauch 2-3 Min andünsten bis glasig.',timer:180},
+      {title:'Curry aufsetzen',heat:null,text:'{l7} dazugeben, kurz mitrösten, dann {l1}, {l5} und {l6} dazugeben. Umrühren.',timer:null},
+      {title:'Köcheln lassen',heat:'NIEDRIG-MITTEL',text:'Kurz aufkochen, dann reduzieren, 15-18 Min köcheln bis Linsen weich sind. Bei Bedarf etwas Wasser dazugeben.',timer:1080},
+      {title:'Spinat unterrühren',heat:null,text:'{l8} unterrühren, 1-2 Min zusammenfallen lassen. Mit {l10} und {l11} abschmecken.',timer:90},
+      {title:'Anrichten & aufteilen',heat:null,text:'Mit dem Reis servieren. 2 Portionen sofort essen, 2 für morgen kühl stellen.',timer:null}
+    ],
+    notes:'Geringerer Proteingehalt als die Fleisch-Gerichte — an diesem Tag lohnt sich ein zusätzlicher Protein-Shake. Linsen brauchen kein Einweichen. Hält 3 Tage, wird beim Aufwärmen noch besser.'
+  },
+  {
+    id:'chili', title:'Chili con Carne', tag:'Meal Prep', baseServings:4,
+    emoji:'🌶️', color:'#C1502E', light:'#FBEAE4',    svg:`<svg class="food-icon" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#FDF2EE" stroke="#F5DAD0" stroke-width="2"/><ellipse cx="50" cy="60" rx="35" ry="18" fill="#FBEAE4"/><path d="M20 58 A32 15 0 0 1 80 58 Z" fill="#A8432A"/><circle cx="34" cy="54" r="4" fill="#8B2E1E"/><circle cx="44" cy="58" r="4" fill="#8B2E1E"/><circle cx="56" cy="53" r="4" fill="#8B2E1E"/><circle cx="66" cy="57" r="4" fill="#8B2E1E"/><ellipse cx="42" cy="46" rx="9" ry="6" fill="#F0D9A8"/><ellipse cx="60" cy="44" rx="8" ry="6" fill="#F0D9A8"/></svg>`,
+
+    kcal:490, protein:34, carbs:50, sugar:7, fat:14, fiber:10, sodium:800,
+    desc:'Andere Kohlenhydratquelle, viel Eisen & Ballaststoffe aus den Bohnen.',
+    ingredients:[
+      {id:'ch1',name:'Kartoffeln, festkochend',amount:700,unit:'g'},
+      {id:'ch2',name:'Mageres Rinderhackfleisch',amount:400,unit:'g'},
+      {id:'ch3',name:'Kidney-Bohnen (Dose, abgetropft)',amount:400,unit:'g'},
+      {id:'ch4',name:'Gehackte Tomaten (Dose)',amount:400,unit:'g'},
+      {id:'ch5',name:'Zwiebel',amount:1,unit:'Stk'},
+      {id:'ch6',name:'Knoblauchzehen',amount:2,unit:'Stk'},
+      {id:'ch7',name:'Rote Peperoni',amount:1,unit:'Stk'},
+      {id:'ch8',name:'Paprikapulver',amount:1,unit:'EL'},
+      {id:'ch9',name:'Kreuzkümmel gemahlen',amount:1,unit:'TL'},
+      {id:'ch10',name:'Olivenöl',amount:1,unit:'EL'},
+      {id:'ch11',name:'Salz',amount:1,unit:'TL'},
+      {id:'ch12',name:'Pfeffer',amount:0.5,unit:'TL'}
+    ],
+    steps:[
+      {title:'Kartoffeln kochen',heat:'HOCH, dann MITTEL',text:'{ch1} schälen, würfeln, in Wasser aufkochen, dann reduzieren, 15-18 Min kochen bis weich.',timer:1080},
+      {title:'Gemüse schneiden',heat:null,text:'{ch5}, {ch6} und {ch7} klein würfeln.',timer:null},
+      {title:'Anschwitzen',heat:'MITTEL',text:'{ch10} in grosser Pfanne erhitzen, Zwiebel, Knoblauch und Peperoni 3 Min andünsten.',timer:180},
+      {title:'Hackfleisch anbraten',heat:'MITTEL-HOCH',text:'{ch2} dazugeben, krümelig anbraten bis keine rosa Stellen mehr sichtbar sind.',timer:360},
+      {title:'Chili aufsetzen',heat:null,text:'{ch8} und {ch9} dazugeben, kurz mitrösten, dann {ch3} und {ch4} dazugeben. Umrühren.',timer:null},
+      {title:'Köcheln lassen',heat:'NIEDRIG-MITTEL',text:'10-12 Min köcheln lassen. Mit {ch11} und {ch12} abschmecken.',timer:660},
+      {title:'Anrichten & aufteilen',heat:null,text:'Kartoffeln abgiessen, mit dem Chili servieren. 2 Portionen sofort essen, 2 für morgen kühl stellen.',timer:null}
+    ],
+    notes:'Chili schmeckt am nächsten Tag noch besser — ideal für die Büro-Box. Kartoffeln separat kochen, damit sie beim Aufwärmen nicht matschig werden.'
+  },
+  {
+    id:'eggs', title:'Pfannenrührei', tag:'Wochenende', baseServings:2,
+    emoji:'🍳', color:'#F0B429', light:'#FEF6E0',    svg:`<svg class="food-icon" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#2B2B28" opacity="0.06"/><circle cx="50" cy="50" r="42" fill="#EDEAE2" stroke="#D8D4C6" stroke-width="3"/><ellipse cx="38" cy="45" rx="18" ry="14" fill="#FFFDF6"/><circle cx="38" cy="45" r="8" fill="#F0B429"/><ellipse cx="62" cy="58" rx="15" ry="11" fill="#FFFDF6"/><circle cx="63" cy="58" r="6" fill="#F0B429"/><rect x="55" y="30" width="14" height="6" rx="3" fill="#C1502E" transform="rotate(20 62 33)"/><circle cx="30" cy="65" r="4" fill="#D6462B"/><circle cx="46" cy="68" r="4" fill="#D6462B"/></svg>`,
+
+    kcal:380, protein:35, carbs:8, sugar:5, fat:22, fiber:2, sodium:700,
+    desc:'Wochenend-/Frühstücksrezept — nicht fürs Meal Prep gedacht, Eier schmecken frisch am besten.',
+    ingredients:[
+      {id:'e1',name:'Eier',amount:6,unit:'Stk'},
+      {id:'e2',name:'Magerquark oder Hüttenkäse',amount:100,unit:'g'},
+      {id:'e3',name:'Paprika',amount:1,unit:'Stk'},
+      {id:'e4',name:'Cherrytomaten',amount:100,unit:'g'},
+      {id:'e5',name:'Kochschinken (in Stücken)',amount:100,unit:'g'},
+      {id:'e6',name:'Olivenöl',amount:1,unit:'EL'},
+      {id:'e7',name:'Salz',amount:0.5,unit:'TL'},
+      {id:'e8',name:'Pfeffer',amount:0.25,unit:'TL'}
+    ],
+    steps:[
+      {title:'Gemüse schneiden',heat:null,text:'{e3} klein schneiden, {e4} halbieren.',timer:null},
+      {title:'Eier verquirlen',heat:null,text:'{e1} in Schüssel schlagen, {e2} dazugeben, gut verquirlen.',timer:null},
+      {title:'Gemüse anbraten',heat:'MITTEL',text:'{e6} in Pfanne erhitzen. Paprika und Cherrytomaten 3 Min anbraten.',timer:180},
+      {title:'Schinken dazugeben',heat:'MITTEL',text:'{e5} dazugeben und kurz mitbraten.',timer:60},
+      {title:'Stocken lassen',heat:'NIEDRIG',text:'Eier-Quark-Mischung in Pfanne giessen, mit {e7} und {e8} würzen. Bei kleiner Hitze stocken lassen, gelegentlich durchziehen.',timer:300},
+      {title:'Servieren',heat:null,text:'Sobald das Ei fest aber noch leicht cremig ist, vom Herd nehmen und sofort servieren.',timer:null}
+    ],
+    notes:'Bewusst NICHT für die Büro-Box gedacht — Eier werden beim Aufwärmen gummig. Nie auf hoher Stufe braten, sonst wird\u2019s trocken.'
+  }
+];
+
+const shoppingList = [
+  {cat:'Fleisch & Wurst', items:[
+    {amt:'900g',name:'Mageres Rinderhackfleisch (2x 500g/400g)'},
+    {amt:'600g',name:'Pouletbrust'},
+    {amt:'100g',name:'Kochschinken'}
+  ]},
+  {cat:'Milchprodukte & Eier', items:[
+    {amt:'6 Stk',name:'Eier'},
+    {amt:'100g',name:'Magerquark oder Hüttenkäse'}
+  ]},
+  {cat:'Frisches Gemüse', items:[
+    {amt:'4 Stk',name:'Zwiebeln'},
+    {amt:'1 Knolle',name:'Knoblauch (ca. 11 Zehen gebraucht)'},
+    {amt:'4 Stk',name:'Peperoni/Paprika (rot/gelb gemischt)'},
+    {amt:'2 Stk',name:'Karotten'},
+    {amt:'400g',name:'Brokkoli (frisch oder TK)'},
+    {amt:'700g',name:'Kartoffeln, festkochend'},
+    {amt:'100g',name:'Cherrytomaten'},
+    {amt:'150g',name:'Frischer Blattspinat'}
+  ]},
+  {cat:'Konserven & Trockenware', items:[
+    {amt:'300g',name:'Vollkorn-Pasta'},
+    {amt:'550g',name:'Reis (Basmati/Vollkorn)'},
+    {amt:'250g',name:'Rote Linsen (getrocknet)'},
+    {amt:'800g',name:'Passierte Tomaten'},
+    {amt:'2 Dosen',name:'Gehackte Tomaten (à 400g)'},
+    {amt:'200ml',name:'Kokosmilch (light)'},
+    {amt:'400g',name:'Kidney-Bohnen (Dose)'}
+  ]},
+  {cat:'Gewürze / Sonstiges', items:[
+    {amt:'~100ml',name:'Olivenöl'},
+    {amt:'4 EL',name:'Sojasauce'},
+    {amt:'',name:'Salz'},
+    {amt:'',name:'Pfeffer'},
+    {amt:'',name:'Getrockneter Oregano'},
+    {amt:'',name:'Currypulver'},
+    {amt:'',name:'Paprikapulver'},
+    {amt:'',name:'Kreuzkümmel (gemahlen)'}
+  ]}
+];
+
+const ovBody = document.getElementById('overview-body');
+recipes.forEach(r=>{
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td>${r.emoji} ${r.title}</td><td>${r.kcal}</td><td>${r.protein}g</td><td>${r.carbs}g</td><td>${r.sugar}g</td><td>${r.fat}g</td><td>${r.fiber}g</td><td>${r.sodium}mg</td>`;
+  ovBody.appendChild(tr);
+});
+
+const selectEl = document.getElementById('recipe-select');
+const cardsWrap = document.getElementById('recipe-cards');
+const servingsState = {};
+recipes.forEach(r=>{ servingsState[r.id] = r.baseServings; });
+
+function fmtAmount(n){ if(Number.isInteger(n)) return n; return Math.round(n*10)/10; }
+function ingredientMap(recipe){ const m={}; recipe.ingredients.forEach(i=>m[i.id]=i); return m; }
+
+recipes.forEach((r,idx)=>{
+  const opt = document.createElement('option');
+  opt.value = r.id;
+  opt.textContent = r.emoji + '  ' + r.title;
+  if(idx===0) opt.selected = true;
+  selectEl.appendChild(opt);
+
+  const card = document.createElement('div');
+  card.className = 'recipe-card' + (idx===0?' active':'');
+  card.id = 'card-'+r.id;
+  card.innerHTML = `
+    <div class="banner" style="background:${r.light}">
+      ${r.svg}
+      <div class="tag-chip">${r.tag}</div>
+    </div>
+    <div class="recipe-inner">
+      <h2>${r.title}</h2>
+      <div class="desc">${r.desc}</div>
+      <div class="macros">
+        <div class="macro-pill kcal"><span class="val">${r.kcal}</span><span class="lbl">kcal</span></div>
+        <div class="macro-pill protein"><span class="val">${r.protein}g</span><span class="lbl">Protein</span></div>
+        <div class="macro-pill carbs"><span class="val">${r.carbs}g</span><span class="lbl">Carbs</span></div>
+        <div class="macro-pill fat"><span class="val">${r.fat}g</span><span class="lbl">Fett</span></div>
+        <div class="macro-pill fiber"><span class="val">${r.fiber}g</span><span class="lbl">Faser</span></div>
+      </div>
+      <div class="servings-row">
+        <span>Portionen</span>
+        <div class="stepper">
+          <button class="dec" data-id="${r.id}">−</button>
+          <span class="count" id="count-${r.id}">${r.baseServings}</span>
+          <button class="inc" data-id="${r.id}">+</button>
+        </div>
+        <span style="color:var(--muted)">Basis: ${r.baseServings}</span>
+      </div>
+      <h3 class="section-label">Zutaten</h3>
+      <ul class="ingredients" id="ing-${r.id}"></ul>
+      <h3 class="section-label">Zubereitung</h3>
+      <ol class="steps" id="steps-${r.id}"></ol>
+    </div>
+    <div class="notes-box">${r.notes}</div>
+  `;
+  cardsWrap.appendChild(card);
+  renderIngredients(r);
+  renderSteps(r);
+});
+
+function selectRecipe(id){
+  recipes.forEach(r=>{
+    document.getElementById('card-'+r.id).classList.toggle('active', r.id===id);
+  });
+  selectEl.value = id;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+selectEl.addEventListener('change', ()=> selectRecipe(selectEl.value));
+
+function renderIngredients(r){
+  const ul = document.getElementById('ing-'+r.id);
+  ul.innerHTML='';
+  const mult = servingsState[r.id] / r.baseServings;
+  r.ingredients.forEach(i=>{
+    const li = document.createElement('li');
+    const amt = fmtAmount(i.amount*mult);
+    li.innerHTML = `<input type="checkbox"><span class="amt">${amt}${i.unit?' '+i.unit:''}</span><span>${i.name}</span>`;
+    li.querySelector('input').addEventListener('change', e=>{ li.classList.toggle('checked', e.target.checked); });
+    ul.appendChild(li);
+  });
+}
+
+function renderSteps(r){
+  const ol = document.getElementById('steps-'+r.id);
+  ol.innerHTML='';
+  const imap = ingredientMap(r);
+  const mult = servingsState[r.id] / r.baseServings;
+  r.steps.forEach(s=>{
+    const text = s.text.replace(/\{(\w+)\}/g, (m,key)=>{
+      const ing = imap[key];
+      if(!ing) return m;
+      const amt = fmtAmount(ing.amount*mult);
+      return `<strong>${amt}${ing.unit?' '+ing.unit:''} ${ing.name}</strong>`;
+    });
+    const li = document.createElement('li');
+    li.innerHTML = `
+      <div class="num" style="background:${r.color}">${''}</div>
+      <div class="body">
+        <div class="step-title">${s.title}${s.heat?`<span class="heat">${s.heat}</span>`:''}</div>
+        <div class="step-text">${text}</div>
+        ${s.timer?`<button class="timer-btn" data-secs="${s.timer}">⏱ ${Math.round(s.timer/60)} Min</button><span class="timer-display"></span>`:''}
+      </div>
+    `;
+    ol.appendChild(li);
+  });
+  ol.querySelectorAll('.num').forEach((el,i)=>{ el.textContent = i+1; });
+}
+
+cardsWrap.addEventListener('click', e=>{
+  if(e.target.classList.contains('inc') || e.target.classList.contains('dec')){
+    const id = e.target.dataset.id;
+    const r = recipes.find(x=>x.id===id);
+    let val = servingsState[id];
+    val = e.target.classList.contains('inc') ? val+1 : Math.max(1,val-1);
+    servingsState[id]=val;
+    document.getElementById('count-'+id).textContent = val;
+    renderIngredients(r);
+    renderSteps(r);
+  }
+  if(e.target.classList.contains('timer-btn')){
+    const btn = e.target;
+    if(btn.dataset.running) return;
+    btn.dataset.running='1';
+    let secs = parseInt(btn.dataset.secs,10);
+    const display = btn.nextElementSibling;
+    const orig = btn.textContent;
+    btn.textContent='Läuft…';
+    const iv = setInterval(()=>{
+      secs--;
+      const m = Math.floor(secs/60), s = secs%60;
+      display.textContent = `${m}:${s.toString().padStart(2,'0')}`;
+      if(secs<=0){
+        clearInterval(iv);
+        display.textContent = 'Fertig ⏰';
+        btn.textContent = orig;
+        delete btn.dataset.running;
+      }
+    },1000);
+  }
+});
+
+const shopView = document.getElementById('view-shopping');
+shoppingList.forEach(cat=>{
+  const div = document.createElement('div');
+  div.className='card shop-cat';
+  const ul = document.createElement('ul');
+  ul.className='shop-list';
+  cat.items.forEach(it=>{
+    const li = document.createElement('li');
+    li.innerHTML = `<input type="checkbox">${it.amt?`<span class="amt">${it.amt}</span>`:'<span class="amt"></span>'}<span>${it.name}</span>`;
+    li.querySelector('input').addEventListener('change', e=>{ li.classList.toggle('checked', e.target.checked); });
+    ul.appendChild(li);
+  });
+  div.innerHTML = `<h3>${cat.cat}</h3>`;
+  div.appendChild(ul);
+  shopView.appendChild(div);
+});
+const resetRow = document.createElement('div');
+resetRow.className='reset-row';
+resetRow.innerHTML = `<button id="reset-shop">Alle Häkchen zurücksetzen</button>`;
+shopView.appendChild(resetRow);
+document.getElementById('reset-shop').addEventListener('click',()=>{
+  shopView.querySelectorAll('input[type=checkbox]').forEach(cb=>{
+    cb.checked=false; cb.closest('li').classList.remove('checked');
+  });
+});
+
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('section.view').forEach(v=>v.classList.remove('active'));
+    document.getElementById('view-'+btn.dataset.view).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
