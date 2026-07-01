@@ -98,7 +98,7 @@
   .reset-row{margin-top:6px;}
   .reset-row button{font-family:'Quicksand',sans-serif; font-weight:600; font-size:13px; background:var(--ink); color:#fff; border:none; padding:10px 18px; border-radius:999px; cursor:pointer;}
   footer{text-align:center; padding:24px; color:var(--muted); font-size:12px;}
-
+ 
   /* modal */
   .modal-overlay{display:none; position:fixed; inset:0; background:rgba(43,43,40,0.5); z-index:100; align-items:flex-start; justify-content:center; overflow-y:auto; padding:30px 16px;}
   .modal-overlay.active{display:flex;}
@@ -122,26 +122,26 @@
   .emoji-picker{display:flex; gap:6px; flex-wrap:wrap;}
   .emoji-picker button{font-size:22px; padding:6px 10px; border-radius:10px; border:1.5px solid var(--border); background:#fff; cursor:pointer;}
   .emoji-picker button.sel{border-color:var(--ink); background:var(--bg);}
-
+ 
   @media (max-width:600px){ .macro-pill{min-width:56px; padding:7px 10px;} .form-grid{grid-template-columns:1fr;} }
 </style>
 </head>
 <body>
-
+ 
 <header>
   <div class="eyebrow">Süsswinkelgasse 1 — Meal Prep Edition</div>
   <h1 class="display">WG Küche 🍽️</h1>
   <p>Eigene Rezepte, individuell pro Gerät. Einkaufsliste & Nährwerte aktualisieren sich automatisch.</p>
 </header>
-
+ 
 <nav class="main-nav">
   <button class="tab-btn active" data-view="overview">Übersicht</button>
   <button class="tab-btn" data-view="recipes">Rezepte</button>
   <button class="tab-btn" data-view="shopping">Einkaufsliste</button>
 </nav>
-
+ 
 <main>
-
+ 
   <section class="view active" id="view-overview">
     <div class="card overview-scroll">
       <table>
@@ -161,7 +161,7 @@
       </div>
     </div>
   </section>
-
+ 
   <section class="view" id="view-recipes">
     <div class="select-wrap">
       <select id="recipe-select" class="recipe-select"></select>
@@ -169,13 +169,13 @@
     </div>
     <div id="recipe-cards"></div>
   </section>
-
+ 
   <section class="view" id="view-shopping"></section>
-
+ 
 </main>
-
+ 
 <footer>Für Denis &amp; Robin · Süsswinkelgasse 1, Chur</footer>
-
+ 
 <!-- Add/Edit recipe modal -->
 <div class="modal-overlay" id="modal-overlay">
   <div class="modal">
@@ -203,21 +203,21 @@
         </div>
         <input type="number" id="f-sodium" placeholder="Natrium mg" style="margin-top:8px;">
       </div>
-
+ 
       <div class="form-row">
         <label>Zutaten</label>
         <div id="ing-rows"></div>
         <button type="button" class="add-row-btn" id="add-ing-row">+ Zutat hinzufügen</button>
       </div>
-
+ 
       <div class="form-row">
         <label>Zubereitungsschritte</label>
         <div id="step-rows"></div>
         <button type="button" class="add-row-btn" id="add-step-row">+ Schritt hinzufügen</button>
       </div>
-
+ 
       <div class="form-row"><label>Notizen (optional)</label><textarea id="f-notes" rows="2"></textarea></div>
-
+ 
       <div class="modal-actions">
         <button type="button" class="btn-cancel" id="btn-cancel-modal">Abbrechen</button>
         <button type="submit" class="btn-save">Rezept speichern</button>
@@ -225,7 +225,7 @@
     </form>
   </div>
 </div>
-
+ 
 <script>
 const EMOJI_OPTIONS = ['🍲','🥗','🍜','🥘','🍱','🥙','🍳','🥩','🐟','🥦'];
 const COLOR_PALETTE = [
@@ -233,7 +233,7 @@ const COLOR_PALETTE = [
   {color:'#E8A33D', light:'#FDF3E3'}, {color:'#4C6FE7', light:'#EBEFFD'},
   {color:'#C1502E', light:'#FBEAE4'}, {color:'#8A5FBF', light:'#F1EAF8'}
 ];
-
+ 
 const defaultRecipes = [
   {
     id:'pasta', title:'Hackfleisch-Pasta', tag:'Meal Prep', baseServings:4, custom:false,
@@ -379,7 +379,7 @@ const defaultRecipes = [
     notes:'Bewusst NICHT für die Büro-Box gedacht — Eier werden beim Aufwärmen gummig. Nie auf hoher Stufe braten, sonst wird\u2019s trocken.'
   }
 ];
-
+ 
 /* ---------- persistence ---------- */
 const STORAGE_KEY = 'wgkueche_data_v1';
 function loadStore(){
@@ -394,16 +394,16 @@ function saveStore(store){
   try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); }catch(e){ alert('Speichern fehlgeschlagen — Browser-Speicher evtl. voll.'); }
 }
 let store = loadStore();
-
+ 
 function getActiveRecipes(){
   const defs = defaultRecipes.filter(r=>!store.hiddenDefaultIds.includes(r.id));
   return defs.concat(store.customRecipes);
 }
-
+ 
 /* ---------- shared helpers ---------- */
 function fmtAmount(n){ if(Number.isInteger(n)) return n; return Math.round(n*10)/10; }
 function ingredientMap(recipe){ const m={}; recipe.ingredients.forEach(i=>m[i.id]=i); return m; }
-
+ 
 const CATEGORY_RULES = [
   {name:'Fleisch & Wurst', kws:['hackfleisch','pouletbrust','poulet','schinken','rind','huhn','pute','fleisch','wurst','speck','hähnchen']},
   {name:'Fisch & Meeresfrüchte', kws:['lachs','fisch','thunfisch','garnelen']},
@@ -417,13 +417,13 @@ function categorize(name){
   for(const cat of CATEGORY_RULES){ if(cat.kws.some(k=>lower.includes(k))) return cat.name; }
   return 'Sonstiges';
 }
-
+ 
 let servingsState = {};
 function initServingsState(){
   servingsState = {};
   getActiveRecipes().forEach(r=>{ servingsState[r.id] = servingsState[r.id] || r.baseServings; });
 }
-
+ 
 /* ---------- render: overview ---------- */
 function renderOverview(){
   const ovBody = document.getElementById('overview-body');
@@ -434,12 +434,12 @@ function renderOverview(){
     ovBody.appendChild(tr);
   });
 }
-
+ 
 /* ---------- render: recipes ---------- */
 const selectEl = document.getElementById('recipe-select');
 const cardsWrap = document.getElementById('recipe-cards');
 let currentRecipeId = null;
-
+ 
 function renderRecipes(){
   const active = getActiveRecipes();
   if(active.length===0){
@@ -448,7 +448,7 @@ function renderRecipes(){
     return;
   }
   if(!active.find(r=>r.id===currentRecipeId)) currentRecipeId = active[0].id;
-
+ 
   selectEl.innerHTML = '';
   active.forEach(r=>{
     const opt = document.createElement('option');
@@ -457,7 +457,7 @@ function renderRecipes(){
     if(r.id===currentRecipeId) opt.selected = true;
     selectEl.appendChild(opt);
   });
-
+ 
   cardsWrap.innerHTML = '';
   active.forEach(r=>{
     const card = document.createElement('div');
@@ -501,7 +501,7 @@ function renderRecipes(){
     renderSteps(r);
   });
 }
-
+ 
 function renderIngredients(r){
   const ul = document.getElementById('ing-'+r.id);
   if(!ul) return;
@@ -515,7 +515,7 @@ function renderIngredients(r){
     ul.appendChild(li);
   });
 }
-
+ 
 function renderSteps(r){
   const ol = document.getElementById('steps-'+r.id);
   if(!ol) return;
@@ -541,7 +541,7 @@ function renderSteps(r){
     ol.appendChild(li);
   });
 }
-
+ 
 selectEl.addEventListener('change', ()=>{
   currentRecipeId = selectEl.value;
   document.querySelectorAll('.recipe-card').forEach(c=>c.classList.remove('active'));
@@ -549,7 +549,7 @@ selectEl.addEventListener('change', ()=>{
   if(target) target.classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
 });
-
+ 
 cardsWrap.addEventListener('click', e=>{
   if(e.target.classList.contains('inc') || e.target.classList.contains('dec')){
     const id = e.target.dataset.id;
@@ -592,7 +592,7 @@ cardsWrap.addEventListener('click', e=>{
     renderAll();
   }
 });
-
+ 
 /* ---------- render: shopping ---------- */
 function renderShopping(){
   const shopView = document.getElementById('view-shopping');
@@ -639,14 +639,14 @@ function renderShopping(){
     shopView.querySelectorAll('input[type=checkbox]').forEach(cb=>{ cb.checked=false; cb.closest('li').classList.remove('checked'); });
   });
 }
-
+ 
 /* ---------- render all ---------- */
 function renderAll(){
   renderOverview();
   renderRecipes();
   renderShopping();
 }
-
+ 
 /* ---------- tabs ---------- */
 document.querySelectorAll('.tab-btn').forEach(btn=>{
   btn.addEventListener('click', ()=>{
@@ -657,7 +657,7 @@ document.querySelectorAll('.tab-btn').forEach(btn=>{
     window.scrollTo({top:0,behavior:'smooth'});
   });
 });
-
+ 
 /* ---------- backup export/import ---------- */
 document.getElementById('btn-export').addEventListener('click', ()=>{
   const blob = new Blob([JSON.stringify(store,null,2)], {type:'application/json'});
@@ -687,13 +687,13 @@ document.getElementById('file-import').addEventListener('change', e=>{
   reader.readAsText(file);
   e.target.value = '';
 });
-
+ 
 /* ---------- add recipe modal ---------- */
 const overlay = document.getElementById('modal-overlay');
 const form = document.getElementById('recipe-form');
 const emojiPicker = document.getElementById('emoji-picker');
 let selectedEmoji = EMOJI_OPTIONS[0];
-
+ 
 EMOJI_OPTIONS.forEach((em,i)=>{
   const b = document.createElement('button');
   b.type='button'; b.textContent = em;
@@ -705,7 +705,7 @@ EMOJI_OPTIONS.forEach((em,i)=>{
   });
   emojiPicker.appendChild(b);
 });
-
+ 
 function openModal(){
   form.reset();
   document.getElementById('ing-rows').innerHTML='';
@@ -717,11 +717,11 @@ function openModal(){
   overlay.classList.add('active');
 }
 function closeModal(){ overlay.classList.remove('active'); }
-
+ 
 document.getElementById('btn-add-recipe').addEventListener('click', openModal);
 document.getElementById('btn-cancel-modal').addEventListener('click', closeModal);
 overlay.addEventListener('click', e=>{ if(e.target===overlay) closeModal(); });
-
+ 
 function addIngRow(){
   const wrap = document.getElementById('ing-rows');
   const row = document.createElement('div');
@@ -750,12 +750,12 @@ function addStepRow(){
 }
 document.getElementById('add-ing-row').addEventListener('click', addIngRow);
 document.getElementById('add-step-row').addEventListener('click', addStepRow);
-
+ 
 form.addEventListener('submit', e=>{
   e.preventDefault();
   const title = document.getElementById('f-title').value.trim();
   if(!title){ alert('Bitte einen Titel eingeben.'); return; }
-
+ 
   const ingredients = [];
   document.querySelectorAll('#ing-rows .dyn-row').forEach((row,i)=>{
     const name = row.querySelector('.ing-name').value.trim();
@@ -772,7 +772,7 @@ form.addEventListener('submit', e=>{
     const heat = row.querySelector('.step-heat').value.trim();
     steps.push({title:stitle||'Schritt', heat: heat||null, text, timer:null});
   });
-
+ 
   const palette = COLOR_PALETTE[Math.floor(Math.random()*COLOR_PALETTE.length)];
   const newRecipe = {
     id:'custom_'+Date.now(),
@@ -799,10 +799,11 @@ form.addEventListener('submit', e=>{
   renderAll();
   closeModal();
 });
-
+ 
 /* ---------- init ---------- */
 initServingsState();
 renderAll();
 </script>
 </body>
 </html>
+ 
